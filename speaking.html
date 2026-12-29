@@ -12,12 +12,18 @@
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 #status{font-weight:800;color:#0B5C43}
 #live{border:2px dashed #BFE3D2;border-radius:14px;padding:14px;min-height:56px;font-weight:700;background:#F7FCF9;margin:14px 0}
-#live:empty::before{content:"🎤 Mic চেপে English-এ কথা বলো — তুমি যা বলবে এখানে live লেখা উঠবে";color:#5A6E64;font-weight:600}
-.mic-big{width:100%;padding:18px;font-size:19px;border-radius:16px}
-.mic-big.rec{background:linear-gradient(135deg,#F0566B,#D7263D)}
+#live:empty::before{content:"Mic চেপে English-এ কথা বলুন — আপনি যা বলবেন এখানে live লেখা উঠবে";color:#5A6E64;font-weight:600}
+.mic-big{width:100%;padding:20px;font-size:20px;border-radius:18px;background:linear-gradient(135deg,#14A173,#0B5C43);box-shadow:0 18px 36px rgba(11,92,67,.35);border:none;color:#fff;font-weight:800;cursor:pointer;position:relative;transition:all .2s}
+.mic-big:hover{transform:translateY(-2px);box-shadow:0 22px 42px rgba(11,92,67,.42)}
+.mic-big.rec{background:linear-gradient(135deg,#F0566B,#D7263D);animation:micpulse 1.2s infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(240,86,107,.45)}50%{box-shadow:0 0 0 14px rgba(240,86,107,0)}}
 .msg{white-space:pre-wrap}
-.chip{border:2px solid #BFE3D2;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}
-.chip.on{background:#0B5C43;color:#fff;border-color:#0B5C43}
+.chip{display:inline-flex;align-items:center;gap:9px;border:1px solid #CFE9DA;background:linear-gradient(180deg,#fff,#F2FAF5);border-radius:16px;padding:10px 16px 10px 10px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(11,92,67,.10);transition:all .2s;color:#23473B}
+.chip:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(11,92,67,.18)}
+.chip .ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(135deg,#DFF5E9,#BFE9D2);box-shadow:inset 0 1px 0 #fff}
+.chip.on{background:linear-gradient(135deg,#14A173,#0B5C43);color:#fff;border-color:#0B5C43;box-shadow:0 14px 28px rgba(11,92,67,.35)}
+.chip.on .ic{background:rgba(255,255,255,.22)}
+
 .avatar-wrap{text-align:center;padding:8px 0 2px}
 .maria-video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%}
 .maria-photo-wrap{position:relative;width:min(460px,92vw);margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 22px 48px rgba(11,92,67,.28);border:4px solid #fff;outline:3px solid #BFE3D2;transition:outline-color .3s}
@@ -44,22 +50,29 @@
 <h1>🎙️ Maria — Live AI Speaking Coach</h1>
 <p class="sub">আসল examiner-এর মতো: Maria প্রশ্ন করবে, তুমি মুখে উত্তর দেবে, Maria grammar ভুল ধরিয়ে পরের প্রশ্ন করবে।</p>
 <div class="card">
-  <h3 style="margin-bottom:10px">📌 Topic বেছে নাও</h3>
+  <h3 style="margin-bottom:10px">Topic বেছে নিন</h3>
   <div id="topics" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 </div>
 <div class="card">
 </div>
 
   <div class="maria-head">
-    <div><h2>Maria</h2><p id="status">প্রস্তুত — mic চাপো</p></div></div>
+    <div><h2>Maria</h2><p id="status">প্রস্তুত — mic চাপুন</p></div></div>
   <div id="live"></div>
-  <button class="btn mic-big" id="mic">🎤 কথা বলা শুরু করো</button>
+  <button class="btn mic-big" id="mic">কথা বলা শুরু করুন</button>
   <label class="toggle"><input type="checkbox" id="auto" checked> Maria-র উত্তর শেষ হলেই auto mic চালু হোক (live conversation)</label>
   <div class="row" style="margin-top:14px">
-    <input type="text" id="inp" placeholder="অথবা এখানে লিখে পাঠাও...">
-    <button class="btn ghost" id="send">পাঠাও</button>
+    <input type="text" id="inp" placeholder="অথবা এখানে লিখে পাঠান...">
+    <button class="btn ghost" id="send">পাঠান</button>
   </div>
   <p class="err" id="err"></p>
+</div>
+<div class="card" id="coachCard">
+<h3 style="margin-bottom:6px">Coach Notes — আপনার Progress Report</h3>
+<p class="sub" id="coachSummary">এখনো কোনো ভুল ধরা পড়েনি। কথা বলা শুরু করুন, Maria প্রতিটা ভুল এখানে নোট করে রাখবে।</p>
+<div id="coachStats" style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0"></div>
+<div id="coachList"></div>
+<button class="btn ghost" id="coachClear" style="margin-top:10px">Notes মুছে ফেলুন</button>
 </div>
 <div class="card"><h3 style="margin-bottom:12px">Conversation</h3><div class="chat" id="chat"></div></div>
 </main></div>
@@ -100,7 +113,7 @@ function speak(text,done){
     const v=pickVoice(); if(v)u.voice=v;
     u.lang='en-GB'; u.rate=.96;
     face.classList.add('talking'); setStatus('🔊 Maria বলছে...'); avatarTalk(true);
-    u.onend=u.onerror=()=>{avatarTalk(false);face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপো');if(done)done();};
+    u.onend=u.onerror=()=>{avatarTalk(false);face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপুন');if(done)done();};
     speechSynthesis.speak(u);
   }catch(e){ if(done)done(); }
 }
@@ -113,11 +126,11 @@ async function send(text){
   const wait=add('Maria শুনেছে, উত্তর দিচ্ছে...','maria'); setStatus('⏳ Maria ভাবছে...');
   try{
     const r=await IG.call('/api/ai',{method:'POST',body:JSON.stringify({action:'speaking',history:history.slice(0,-1),message:text})});
-    wait.textContent=r.reply; history.push({role:'assistant',content:r.reply});
+    wait.textContent=r.reply; history.push({role:'assistant',content:r.reply}); coachRecord(r.reply);
     busy=false;
     speak(r.reply,()=>{ if(document.getElementById('auto').checked) startListening(); });
   }catch(e){
-    wait.textContent='⚠️ '+e.message; busy=false; setStatus('প্রস্তুত — mic চাপো');
+    wait.textContent='⚠️ '+e.message; busy=false; setStatus('প্রস্তুত — mic চাপুন');
   }
 }
 
@@ -160,12 +173,12 @@ function stopListening(sendIt){
   if(!listening)return;
   listening=false; clearTimeout(silenceTimer);
   try{rec&&rec.stop();}catch(e){}
-  micBtn.textContent='🎤 কথা বলা শুরু করো'; micBtn.classList.remove('rec');
+  micBtn.textContent='কথা বলা শুরু করুন'; micBtn.classList.remove('rec');
   const text=finalText.trim()||live.textContent.trim();
   live.textContent='';
   
   if(sendIt&&text){ send(text); }
-  else setStatus('প্রস্তুত — mic চাপো');
+  else setStatus('প্রস্তুত — mic চাপুন');
 }
 micBtn.onclick=()=>{ listening?stopListening(true):startListening(); };
 document.getElementById('send').onclick=()=>{const i=document.getElementById('inp');send(i.value);i.value='';};
@@ -183,7 +196,7 @@ const TOPICS=[
 ];
 const topicsEl=document.getElementById('topics');
 TOPICS.forEach((t,i)=>{
-  const b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=t.name;
+  const b=document.createElement('button');b.className='chip'+(i===0?' on':'');const parts=t.name.split(' ');b.innerHTML='<span class="ic">'+parts[0]+'</span>'+parts.slice(1).join(' ');
   b.onclick=()=>{
     document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
     history.push({role:'assistant',content:t.q});add(t.q,'maria');
@@ -191,6 +204,36 @@ TOPICS.forEach((t,i)=>{
   };
   topicsEl.appendChild(b);
 });
+
+// ---- Coach Notes: mistake tracking + progress report ----
+const COACH_KEY='ieltsgo_coach_notes';
+function coachLoad(){try{return JSON.parse(localStorage.getItem(COACH_KEY))||{answers:0,mistakes:[]};}catch(e){return{answers:0,mistakes:[]};}}
+function coachSave(c){localStorage.setItem(COACH_KEY,JSON.stringify(c));}
+function coachRender(){
+  const c=coachLoad();
+  const total=c.mistakes.length;
+  const per=c.answers? (total/c.answers).toFixed(1):'0';
+  document.getElementById('coachSummary').textContent = c.answers
+    ? `মোট ${c.answers}টি উত্তরে ${total}টি ভুল ধরা পড়েছে (প্রতি উত্তরে গড়ে ${per}টি)। নিচে সব ভুল আর সঠিক রূপ দেওয়া আছে — এগুলো practice করলেই band বাড়বে।`
+    : 'এখনো কোনো ভুল ধরা পড়েনি। কথা বলা শুরু করুন, Maria প্রতিটা ভুল এখানে নোট করে রাখবে।';
+  const stat=(label,val)=>`<div style="flex:1;min-width:110px;background:linear-gradient(180deg,#F2FAF5,#E4F4EA);border:1px solid #CFE9DA;border-radius:16px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0B5C43">${val}</div><div style="font-weight:700;color:#5A6E64;font-size:13px">${label}</div></div>`;
+  document.getElementById('coachStats').innerHTML=stat('মোট উত্তর',c.answers)+stat('মোট ভুল',total)+stat('প্রতি উত্তরে ভুল',per);
+  document.getElementById('coachList').innerHTML=c.mistakes.slice().reverse().slice(0,30).map(m=>
+    `<div style="border-left:4px solid #F0566B;background:#FFF7F8;border-radius:10px;padding:10px 14px;margin:8px 0"><b style="color:#D7263D">${m.wrong}</b> → <b style="color:#0B5C43">${m.right}</b>${m.why?` <span style="color:#5A6E64">(${m.why})</span>`:''}</div>`).join('');
+}
+function coachRecord(reply){
+  const c=coachLoad(); c.answers++;
+  const sec=(reply.split('✏️')[1]||'').split('💬')[0];
+  const lines=sec.split('\n').map(s=>s.trim()).filter(s=>s.includes('→'));
+  lines.forEach(line=>{
+    const m=line.replace(/^[-•]\s*/,'').match(/[“"](.+?)[”"]\s*→\s*[“"](.+?)[”"]\s*(?:\((.+?)\))?/);
+    if(m) c.mistakes.push({wrong:m[1],right:m[2],why:m[3]||'',at:Date.now()});
+  });
+  coachSave(c); coachRender();
+}
+document.getElementById('coachClear').onclick=()=>{localStorage.removeItem(COACH_KEY);coachRender();};
+coachRender();
+
 const greeting="Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?";
 add(greeting,'maria'); history.push({role:'assistant',content:greeting});
 </script>

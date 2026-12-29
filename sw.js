@@ -1,5 +1,5 @@
 // IELTS Go service worker — offline app shell for Android + iOS install.
-const CACHE = 'ieltsgo-v24';
+const CACHE = 'ieltsgo-v25';
 const SHELL = [
   './',
   './index.html',
