@@ -4,38 +4,133 @@
 <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0B5C43">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css"></head><body>
-<div class="layout"><div id="nav"></div><main class="main"><h1>🎙️ Maria — Live AI Speaking Coach</h1><p class="sub">Examiner-এর মতো প্রশ্ন করবে, ভুল ধরিয়ে দেবে। Mic button চেপে কথা বলো, অথবা লিখে পাঠাও।</p>
-<div class="card"><div class="chat" id="chat"></div>
-<div class="row"><button class="btn red" id="mic">🎤 কথা বলো</button>
-<input type="text" id="inp" placeholder="অথবা এখানে লেখো..."><button class="btn" id="send">পাঠাও</button></div>
-<p class="err" id="err"></p></div></main></div>
+<link rel="stylesheet" href="./app.css">
+<style>
+.maria-head{display:flex;gap:16px;align-items:center}
+.maria-face{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#12A173,#0B5C43);display:flex;align-items:center;justify-content:center;font-size:38px;flex:none;box-shadow:0 14px 30px rgba(11,92,67,.3)}
+.maria-face.talking{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#status{font-weight:800;color:#0B5C43}
+#live{border:2px dashed #BFE3D2;border-radius:14px;padding:14px;min-height:56px;font-weight:700;background:#F7FCF9;margin:14px 0}
+#live:empty::before{content:"🎤 Mic চেপে English-এ কথা বলো — তুমি যা বলবে এখানে live লেখা উঠবে";color:#5A6E64;font-weight:600}
+.mic-big{width:100%;padding:18px;font-size:19px;border-radius:16px}
+.mic-big.rec{background:linear-gradient(135deg,#F0566B,#D7263D)}
+.msg{white-space:pre-wrap}
+.toggle{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:12px}
+</style></head><body>
+<div class="layout"><div id="nav"></div><main class="main">
+<h1>🎙️ Maria — Live AI Speaking Coach</h1>
+<p class="sub">আসল examiner-এর মতো: Maria প্রশ্ন করবে, তুমি মুখে উত্তর দেবে, Maria grammar ভুল ধরিয়ে পরের প্রশ্ন করবে।</p>
+<div class="card">
+  <div class="maria-head"><div class="maria-face" id="face">👩‍🏫</div>
+    <div><h2>Maria</h2><p id="status">প্রস্তুত — mic চাপো</p></div></div>
+  <div id="live"></div>
+  <button class="btn mic-big" id="mic">🎤 কথা বলা শুরু করো</button>
+  <label class="toggle"><input type="checkbox" id="auto" checked> Maria-র উত্তর শেষ হলেই auto mic চালু হোক (live conversation)</label>
+  <div class="row" style="margin-top:14px">
+    <input type="text" id="inp" placeholder="অথবা এখানে লিখে পাঠাও...">
+    <button class="btn ghost" id="send">পাঠাও</button>
+  </div>
+  <p class="err" id="err"></p>
+</div>
+<div class="card"><h3 style="margin-bottom:12px">Conversation</h3><div class="chat" id="chat"></div></div>
+</main></div>
 <script src="./config.js"></script><script src="./app.js"></script>
 <script>document.getElementById('nav').innerHTML = IG.nav('speaking.html'); IG.requireLogin();</script>
 <script>
-const chat=document.getElementById('chat');let history=[];
+const chat=document.getElementById('chat'), live=document.getElementById('live'),
+      statusEl=document.getElementById('status'), micBtn=document.getElementById('mic'),
+      face=document.getElementById('face'), errEl=document.getElementById('err');
+let history=[], rec=null, listening=false, finalText='', silenceTimer=null, busy=false;
+
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth'});return d;}
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-async function send(text){
- if(!text.trim())return;
- add(text,'me');history.push({role:'user',content:text});
- const wait=add('Maria ভাবছে...','maria');
- try{
-  const r=await IG.call('/api/ai',{method:'POST',body:JSON.stringify({action:'speaking',history:history.slice(0,-1),message:text})});
-  wait.textContent=r.reply;history.push({role:'assistant',content:r.reply});speak(r.reply);
- }catch(e){wait.textContent='⚠️ '+e.message;}
+function setStatus(t){statusEl.textContent=t;}
+
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  return vs.find(v=>/en[-_]GB/i.test(v.lang)&&/female|zira|susan|hazel|libby|sonia/i.test(v.name))
+      || vs.find(v=>/en[-_]GB/i.test(v.lang))
+      || vs.find(v=>/^en/i.test(v.lang)&&/female|zira|samantha/i.test(v.name))
+      || vs.find(v=>/^en/i.test(v.lang));
 }
+function speak(text,done){
+  try{
+    speechSynthesis.cancel();
+    const clean=text.replace(/[✅✏️💬❓]/g,'').replace(/→/g,' becomes ');
+    const u=new SpeechSynthesisUtterance(clean);
+    const v=pickVoice(); if(v)u.voice=v;
+    u.lang='en-GB'; u.rate=.96;
+    face.classList.add('talking'); setStatus('🔊 Maria বলছে...');
+    u.onend=u.onerror=()=>{face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপো');if(done)done();};
+    speechSynthesis.speak(u);
+  }catch(e){ if(done)done(); }
+}
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+
+async function send(text){
+  text=(text||'').trim(); if(!text||busy)return;
+  busy=true; errEl.textContent='';
+  add(text,'me'); history.push({role:'user',content:text});
+  const wait=add('Maria শুনেছে, উত্তর দিচ্ছে...','maria'); setStatus('⏳ Maria ভাবছে...');
+  try{
+    const r=await IG.call('/api/ai',{method:'POST',body:JSON.stringify({action:'speaking',history:history.slice(0,-1),message:text})});
+    wait.textContent=r.reply; history.push({role:'assistant',content:r.reply});
+    busy=false;
+    speak(r.reply,()=>{ if(document.getElementById('auto').checked) startListening(); });
+  }catch(e){
+    wait.textContent='⚠️ '+e.message; busy=false; setStatus('প্রস্তুত — mic চাপো');
+  }
+}
+
+function startListening(){
+  if(listening||busy)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){errEl.textContent='এই browser-এ voice support নেই — Chrome ব্যবহার করো, অথবা লিখে পাঠাও।';return;}
+  speechSynthesis.cancel(); face.classList.remove('talking');
+  rec=new SR();
+  rec.lang='en-US'; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
+  finalText=''; live.textContent='';
+  listening=true;
+  micBtn.textContent='🔴 শুনছি... কথা শেষ হলে আবার চাপো / থামলেই পাঠিয়ে দেব';
+  micBtn.classList.add('rec'); setStatus('🎤 শুনছি — বলো');
+  rec.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const t=e.results[i][0].transcript;
+      if(e.results[i].isFinal) finalText+=t+' '; else interim+=t;
+    }
+    live.textContent=(finalText+interim).trim();
+    clearTimeout(silenceTimer);
+    silenceTimer=setTimeout(()=>{ if(finalText.trim()) stopListening(true); },1800);
+  };
+  rec.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+      errEl.textContent='Mic permission বন্ধ আছে — browser-এর address bar-এর পাশে 🔒/🎤 icon থেকে Allow করো, তারপর আবার চাপো।';
+    }else if(e.error==='no-speech'){
+      errEl.textContent='কিছু শোনা যায়নি — mic-এর কাছে মুখ নিয়ে আবার বলো।';
+    }else if(e.error!=='aborted'){
+      errEl.textContent='Mic সমস্যা ('+e.error+') — আবার চেষ্টা করো।';
+    }
+    stopListening(false);
+  };
+  rec.onend=()=>{ if(listening && finalText.trim()) stopListening(true); else if(listening) stopListening(false); };
+  try{rec.start();}catch(e){stopListening(false);}
+}
+function stopListening(sendIt){
+  if(!listening)return;
+  listening=false; clearTimeout(silenceTimer);
+  try{rec&&rec.stop();}catch(e){}
+  micBtn.textContent='🎤 কথা বলা শুরু করো'; micBtn.classList.remove('rec');
+  const text=finalText.trim()||live.textContent.trim();
+  live.textContent='';
+  if(sendIt&&text){ send(text); }
+  else setStatus('প্রস্তুত — mic চাপো');
+}
+micBtn.onclick=()=>{ listening?stopListening(true):startListening(); };
 document.getElementById('send').onclick=()=>{const i=document.getElementById('inp');send(i.value);i.value='';};
 document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click();});
-document.getElementById('mic').onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){document.getElementById('err').textContent='এই browser-এ mic support নেই — Chrome ব্যবহার করো অথবা লিখে পাঠাও।';return;}
- const rec=new SR();rec.lang='en-US';rec.interimResults=false;
- document.getElementById('mic').textContent='🔴 শুনছি... বলো';
- rec.onresult=e=>{document.getElementById('mic').textContent='🎤 কথা বলো';send(e.results[0][0].transcript);};
- rec.onerror=()=>{document.getElementById('mic').textContent='🎤 কথা বলো';document.getElementById('err').textContent='Mic শোনা যায়নি — আবার চেষ্টা করো।';};
- rec.start();
-};
-add("Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?",'maria');
-history.push({role:'assistant',content:"Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?"});
-</script><script src="./app-install.js"></script></body></html>
+
+const greeting="Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?";
+add(greeting,'maria'); history.push({role:'assistant',content:greeting});
+</script>
+<script src="./app-install.js"></script></body></html>
