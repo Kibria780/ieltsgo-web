@@ -16,11 +16,17 @@
 .mic-big{width:100%;padding:18px;font-size:19px;border-radius:16px}
 .mic-big.rec{background:linear-gradient(135deg,#F0566B,#D7263D)}
 .msg{white-space:pre-wrap}
+.chip{border:2px solid #BFE3D2;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.on{background:#0B5C43;color:#fff;border-color:#0B5C43}
 .toggle{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:12px}
 </style></head><body>
 <div class="layout"><div id="nav"></div><main class="main">
 <h1>🎙️ Maria — Live AI Speaking Coach</h1>
 <p class="sub">আসল examiner-এর মতো: Maria প্রশ্ন করবে, তুমি মুখে উত্তর দেবে, Maria grammar ভুল ধরিয়ে পরের প্রশ্ন করবে।</p>
+<div class="card">
+  <h3 style="margin-bottom:10px">📌 Topic বেছে নাও</h3>
+  <div id="topics" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
 <div class="card">
   <div class="maria-head"><div class="maria-face" id="face">👩‍🏫</div>
     <div><h2>Maria</h2><p id="status">প্রস্তুত — mic চাপো</p></div></div>
@@ -101,7 +107,8 @@ function startListening(){
     }
     live.textContent=(finalText+interim).trim();
     clearTimeout(silenceTimer);
-    silenceTimer=setTimeout(()=>{ if(finalText.trim()) stopListening(true); },1800);
+    setStatus('🎤 শুনছি — ৩ সেকেন্ড থামলেই Maria উত্তর দেবে');
+    silenceTimer=setTimeout(()=>{ if(finalText.trim()) stopListening(true); },3000);
   };
   rec.onerror=e=>{
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){
@@ -130,6 +137,26 @@ micBtn.onclick=()=>{ listening?stopListening(true):startListening(); };
 document.getElementById('send').onclick=()=>{const i=document.getElementById('inp');send(i.value);i.value='';};
 document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click();});
 
+const TOPICS=[
+ {name:'🏠 Hometown',q:"Let's talk about your hometown. Where is your hometown, and what do you like most about it?"},
+ {name:'💼 Work & Study',q:"Let's talk about work and study. Do you work or are you a student? Tell me about it."},
+ {name:'🎵 Hobbies',q:"Let's talk about hobbies. What do you like to do in your free time, and why?"},
+ {name:'✈️ Travel',q:"Let's talk about travel. Which place would you love to visit, and why?"},
+ {name:'📱 Technology',q:"Let's talk about technology. How often do you use your phone, and what do you use it for?"},
+ {name:'👨‍👩‍👧 Family',q:"Let's talk about family. Tell me about your family members."},
+ {name:'🎤 Part 2 Cue Card',q:"Part 2 time. Describe a person who has influenced you. You should say who this person is, how you know them, and explain how they influenced you. Speak for one to two minutes."},
+ {name:'💬 Part 3 Discussion',q:"Part 3 discussion. Do you think education should be free for everyone? Why or why not?"},
+];
+const topicsEl=document.getElementById('topics');
+TOPICS.forEach((t,i)=>{
+  const b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=t.name;
+  b.onclick=()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
+    history.push({role:'assistant',content:t.q});add(t.q,'maria');
+    speak(t.q,()=>{ if(document.getElementById('auto').checked) startListening(); });
+  };
+  topicsEl.appendChild(b);
+});
 const greeting="Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?";
 add(greeting,'maria'); history.push({role:'assistant',content:greeting});
 </script>
