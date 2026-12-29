@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mock Test — IELTS Go</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0B5C43">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css"></head><body>
+<div class="layout"><div id="nav"></div><main class="main"><h1>🎯 Mock & Live Test</h1><p class="sub">আসল পরীক্ষার মতো full mock — Listening, Reading, Writing, Speaking একসাথে।</p>
+<div id="list"></div><div id="area"></div></main></div>
+<script src="./config.js"></script><script src="./app.js"></script>
+<script>document.getElementById('nav').innerHTML = IG.nav('mock.html'); IG.requireLogin();</script>
+<script>
+let CONTENT=null;
+IG.call('/api/content').then(d=>{CONTENT=d;
+ document.getElementById('list').innerHTML=d.mockTests.map((m,i)=>
+  `<div class="card"><h2>${m.title}</h2><p class="sub" style="margin:6px 0 14px">${m.desc} • ${m.minutes} minutes</p>
+   <button class="btn red" onclick="startMock(${i})">Mock শুরু করো →</button></div>`).join('')+
+  `<div class="card"><h2>🔴 Live Test</h2><p class="sub" style="margin:6px 0 14px">Maria-র সাথে live speaking test — examiner-এর মতো প্রশ্ন, সাথে সাথে correction।</p>
+   <a class="btn" href="./speaking.html">Live speaking শুরু করো</a></div>`;
+}).catch(e=>{document.getElementById('area').innerHTML='<p class="err">'+e.message+'</p>'});
+function startMock(i){
+ const m=CONTENT.mockTests[i];
+ document.getElementById('area').innerHTML='<div class="card"><h2>'+m.title+'</h2>'+
+  '<p class="sub" style="margin:8px 0 16px">ধাপে ধাপে করো — প্রতিটা section শেষে band save হবে, শেষে Progress-এ overall report দেখবে।</p>'+
+  m.sections.map(s=>`<p style="margin:10px 0"><a class="btn ghost" href="./practice.html">${s==='speaking'?'🎙️':'📝'} ${s[0].toUpperCase()+s.slice(1)} section</a></p>`).join('')+
+  '<p style="margin-top:16px"><a class="btn" href="./progress.html">📈 Overall band report দেখো</a></p></div>';
+ window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
+}
+</script><script src="./app-install.js"></script></body></html>

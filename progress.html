@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Progress — IELTS Go</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0B5C43">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css"></head><body>
+<div class="layout"><div id="nav"></div><main class="main"><h1>📈 Progress Report</h1><p class="sub">তোমার সব practice আর mock-এর band history।</p><div id="sum" class="grid"></div><div id="hist"></div></main></div>
+<script src="./config.js"></script><script src="./app.js"></script>
+<script>document.getElementById('nav').innerHTML = IG.nav('progress.html'); IG.requireLogin();</script>
+<script>
+IG.call('/api/progress').then(d=>{
+ const mods=['listening','reading','writing','speaking'];
+ document.getElementById('sum').innerHTML=mods.map(m=>{const s=d.summary[m];
+  return `<div class="card"><h3 style="text-transform:capitalize">${m}</h3>`+
+   (s?`<div class="band">${s.latestBand!==null?s.latestBand.toFixed(1):'—'}</div><p class="sub" style="margin:0">Best ${s.bestBand!==null?s.bestBand.toFixed(1):'—'} • ${s.attempts} attempts</p>`
+     :'<p class="sub" style="margin:8px 0 0">এখনো practice করোনি</p>')+'</div>';}).join('');
+ document.getElementById('hist').innerHTML='<div class="card"><h3 style="margin-bottom:10px">Recent attempts</h3>'+
+  (d.attempts.length?'<table><tr><th>Module</th><th>Test</th><th>Band</th><th>Date</th></tr>'+
+   d.attempts.map(a=>`<tr><td style="text-transform:capitalize">${a.module}</td><td>${a.itemId}</td><td><b>${a.band!==null?a.band.toFixed(1):'—'}</b></td><td>${new Date(a.at).toLocaleDateString()}</td></tr>`).join('')+'</table>'
+   :'<p class="sub">Practice শুরু করলেই এখানে report আসবে। <a href="./practice.html">Practice করো →</a></p>')+'</div>';
+}).catch(e=>{document.getElementById('hist').innerHTML='<p class="err">'+e.message+'</p>'});
+</script><script src="./app-install.js"></script></body></html>

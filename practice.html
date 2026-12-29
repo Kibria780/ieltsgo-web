@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Practice — IELTS Go</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0B5C43">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css"></head><body>
+<div class="layout"><div id="nav"></div><main class="main"><h1>📝 Practice</h1><p class="sub">Module বেছে নাও, practice করো, সাথে সাথে band score দেখো।</p>
+<div id="mods" class="grid"></div><div id="area"></div></main></div>
+<script src="./config.js"></script><script src="./app.js"></script>
+<script>document.getElementById('nav').innerHTML = IG.nav('practice.html'); IG.requireLogin();</script>
+<script>
+let CONTENT=null, cur=null, chosen=[];
+IG.call('/api/content').then(d=>{CONTENT=d;
+  document.getElementById('mods').innerHTML=d.modules.map(m=>
+   `<div class="card mod" onclick="openModule('${m.id}')"><h2>${m.icon} ${m.name}</h2><p class="sub" style="margin:6px 0 0">${m.desc}</p></div>`).join('');
+}).catch(e=>{document.getElementById('area').innerHTML='<p class="err">'+e.message+'</p>'});
+function openModule(mod){
+  const items=CONTENT.practice[mod];
+  document.getElementById('area').innerHTML='<h2 style="margin:10px 0 14px;text-transform:capitalize">'+mod+' practice</h2>'+
+   items.map((it,i)=>`<div class="card"><h3>${it.title}</h3><p class="sub" style="margin:6px 0 14px">${it.questions?it.questions.length+' questions':it.task?'Writing task':'Speaking topics'}</p>
+   <button class="btn" onclick="startItem('${mod}',${i})">Start →</button></div>`).join('');
+  window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
+}
+function startItem(mod,i){
+  cur={mod,item:CONTENT.practice[mod][i]}; chosen=[];
+  const it=cur.item; let html='<div class="card"><h2>'+it.title+'</h2>';
+  if(it.audioText) html+='<p class="sub" style="margin-top:8px">🎧 Audio শুনে উত্তর দাও:</p><button class="btn ghost" onclick="speakText()">▶ Play audio</button>';
+  if(it.passage) html+='<div class="passage" style="margin-top:14px">'+it.passage+'</div>';
+  if(it.questions){
+    html+=it.questions.map((q,qi)=>'<div class="q"><p>'+(qi+1)+'. '+q.q+'</p>'+
+      q.options.map((o,oi)=>`<button class="opt" id="q${qi}o${oi}" onclick="pick(${qi},${oi})">${o}</button>`).join('')+'</div>').join('');
+    html+='<button class="btn red" onclick="submitQuiz()">Submit — band দেখো</button><div id="result"></div>';
+  }
+  if(it.task){
+    html+='<div class="passage" style="margin-top:14px">'+it.task+'</div>'+
+     '<textarea id="essay" placeholder="এখানে essay লেখো..."></textarea><p class="sub" id="wc">0 words</p>'+
+     '<button class="btn red" onclick="submitWriting()">AI feedback নাও (30 সেকেন্ড)</button><div id="result"></div>';
+  }
+  if(it.topics){
+    html+='<ul style="margin:14px 0 18px 20px;line-height:1.9;font-weight:600">'+it.topics.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+     '<a class="btn red" href="./speaking.html">🎙️ Maria-র সাথে live practice করো</a>';
+  }
+  html+='</div>';
+  document.getElementById('area').innerHTML=html;
+  const ta=document.getElementById('essay');
+  if(ta) ta.oninput=()=>{document.getElementById('wc').textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' words';};
+  window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
+}
+function speakText(){const u=new SpeechSynthesisUtterance(cur.item.audioText);u.lang='en-GB';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function pick(qi,oi){chosen[qi]=oi;cur.item.questions[qi].options.forEach((_,i)=>document.getElementById('q'+qi+'o'+i).classList.toggle('sel',i===oi));}
+async function submitQuiz(){
+  try{
+    const r=await IG.call('/api/progress',{method:'POST',body:JSON.stringify({module:cur.mod,itemId:cur.item.id,answers:chosen})});
+    r.result.detail.forEach((d,qi)=>{document.getElementById('q'+qi+'o'+d.answer).classList.add('right');
+      if(!d.correct&&chosen[qi]!==undefined)document.getElementById('q'+qi+'o'+chosen[qi]).classList.add('wrong');});
+    document.getElementById('result').innerHTML='<p class="ok">✅ '+r.result.correct+'/'+r.result.total+' correct</p><div class="band">Band '+r.result.band.toFixed(1)+'</div><p class="sub">Progress-এ save হয়ে গেছে।</p>';
+  }catch(e){document.getElementById('result').innerHTML='<p class="err">'+e.message+'</p>';}
+}
+async function submitWriting(){
+  const essay=document.getElementById('essay').value;
+  document.getElementById('result').innerHTML='<p class="sub">⏳ Maria তোমার essay পড়ছে...</p>';
+  try{
+    const r=await IG.call('/api/ai',{method:'POST',body:JSON.stringify({action:'writing',task:cur.item.task,essay})});
+    if(r.band) await IG.call('/api/progress',{method:'POST',body:JSON.stringify({module:'writing',itemId:cur.item.id,band:r.band})});
+    document.getElementById('result').innerHTML=(r.band?'<div class="band">Band '+r.band.toFixed(1)+'</div>':'')+
+     '<div class="passage" style="white-space:pre-wrap">'+r.feedback+'</div>';
+  }catch(e){document.getElementById('result').innerHTML='<p class="err">'+e.message+'</p>';}
+}
+</script><script src="./app-install.js"></script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Study Materials — IELTS Go</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0B5C43">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css"></head><body>
+<div class="layout"><div id="nav"></div><main class="main"><h1>📚 Study Materials</h1><p class="sub">Band বাড়ানোর guide, vocabulary আর study plan — সব এক জায়গায়।</p><div id="list" class="grid"></div></main></div>
+<script src="./config.js"></script><script src="./app.js"></script>
+<script>document.getElementById('nav').innerHTML = IG.nav('materials.html'); IG.requireLogin();</script>
+<script>
+IG.call('/api/content').then(d=>{
+ document.getElementById('list').innerHTML=d.materials.map(m=>
+  `<div class="card"><p class="sub" style="margin:0">${m.module} • ${m.type}</p><h3 style="margin:8px 0">${m.title}</h3><p style="color:#5A6E64;font-weight:600">${m.desc}</p></div>`).join('');
+}).catch(e=>{document.getElementById('list').innerHTML='<p class="err">'+e.message+'</p>'});
+</script><script src="./app-install.js"></script></body></html>
