@@ -106,6 +106,14 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0B5C43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IELTS Go">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head>
 <body>
 <div class="wrap">
@@ -296,5 +304,6 @@ window.addEventListener('load', () => {
   else { const t = setInterval(() => { if(window.google && google.accounts){ clearInterval(t); init(); } }, 200); }
 });
 </script>
+<script src="./app-install.js"></script>
 </body>
 </html>

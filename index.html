@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>IELTSGo — AI-এর সাথে live Speaking practice + Full Mock Test</title>
 <meta name="description" content="বাংলাদেশের IELTS student-দের জন্য AI mock test platform। Live AI speaking coach, ৩০ সেকেন্ডে Writing band score, full mock test — প্রথমটা সম্পূর্ণ free।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,6 +297,14 @@ footer{padding:44px 0 112px;color:var(--muted);font-size:15px}
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0B5C43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IELTS Go">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -721,5 +729,6 @@ if (matchMedia('(hover: hover)').matches && !reduced) {
   wrap.addEventListener('mouseleave', () => phone.style.transform = 'rotate(1.5deg)');
 }
 </script>
+<script src="./app-install.js"></script>
 </body>
 </html>
