@@ -111,17 +111,17 @@ main{padding:28px 30px 44px}
       <a href="./progress.html"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Progress</a>
     </nav>
     <div class="premium">
-      <b>👑 Go Premium</b>
+      <b>Go Premium</b>
       <p>Unlimited mock, AI Writing/Speaking check আর live speaking practice।</p>
-      <button type="button" onclick="location.href='./index.html#pricing'">Upgrade করো</button>
+      <button type="button" onclick="location.href='./index.html#pricing'">Upgrade করুন</button>
     </div>
   </aside>
 
   <main>
     <div class="topbar">
       <div>
-        <h1 id="welcome">Welcome back! 👋</h1>
-        <p>তোমার IELTS preparation চালিয়ে যাও, target band-এর কাছে পৌঁছাও।</p>
+        <h1 id="welcome">Welcome back!</h1>
+        <p>আপনার IELTS preparation চালিয়ে যান, target band-এর কাছে পৌঁছান।</p>
       </div>
       <div class="user-chip">
         <span id="avatar-slot"><span class="avatar-fallback" id="avatar-letter">S</span></span>
@@ -132,21 +132,21 @@ main{padding:28px 30px 44px}
 
     <section class="banner">
       <h2>Your IELTS Journey with <span class="it">AI Support</span></h2>
-      <p>আজকের practice শুরু করো — live AI speaking, mock test আর instant feedback এক জায়গায়।</p>
+      <p>আজকের practice শুরু করুন — live AI speaking, mock test আর instant feedback এক জায়গায়।</p>
       <button type="button" onclick="location.href='./practice.html'">Start Practicing →</button>
       <div class="band-badge"><small>Target Band</small><b>7.5+</b></div>
     </section>
 
     <section class="mods">
-      <div class="mod m1" style="cursor:pointer" onclick="location.href='./practice.html?mod=listening'"><div class="ic">🎧</div><h3>Listening</h3><p>আসল IELTS audio-তে practice করো।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m2" style="cursor:pointer" onclick="location.href='./practice.html?mod=reading'"><div class="ic">📖</div><h3>Reading</h3><p>Speed আর comprehension বাড়াও।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m3" style="cursor:pointer" onclick="location.href='./practice.html?mod=writing'"><div class="ic">✏️</div><h3>Writing</h3><p>AI feedback সহ task practice।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m4" style="cursor:pointer" onclick="location.href='./practice.html?mod=speaking'"><div class="ic">🎙️</div><h3>Speaking</h3><p>AI tutor-এর সাথে live কথা বলো।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m1" style="cursor:pointer" onclick="location.href='./practice.html?mod=listening'"><div class="ic">🎧</div><h3>Listening</h3><p>আসল IELTS audio-তে practice করো।</p><div class="go">শুরু করুন →</div></div>
+      <div class="mod m2" style="cursor:pointer" onclick="location.href='./practice.html?mod=reading'"><div class="ic">📖</div><h3>Reading</h3><p>Speed আর comprehension বাড়াও।</p><div class="go">শুরু করুন →</div></div>
+      <div class="mod m3" style="cursor:pointer" onclick="location.href='./practice.html?mod=writing'"><div class="ic">✏️</div><h3>Writing</h3><p>AI feedback সহ task practice।</p><div class="go">শুরু করুন →</div></div>
+      <div class="mod m4" style="cursor:pointer" onclick="location.href='./practice.html?mod=speaking'"><div class="ic">🎙️</div><h3>Speaking</h3><p>AI tutor-এর সাথে live কথা বলুন।</p><div class="go">শুরু করুন →</div></div>
     </section>
 
     <section class="grid">
       <div class="panel">
-        <h3>তোমার Progress</h3>
+        <h3>আপনার Progress</h3>
         <div class="prog">
           <div class="ring">
             <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#DCEAE1" stroke-width="13"/><circle cx="66" cy="66" r="56" fill="none" stroke="#0E9F6E" stroke-width="13" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="120"/></svg>
@@ -159,7 +159,7 @@ main{padding:28px 30px 44px}
             <div class="row" data-mod="speaking"><span>🎙️ Speaking</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
           </div>
         </div>
-        <p class="plan-line" id="plan-line">প্রথম full mock দিলেই এখানে তোমার আসল band দেখাবে।</p>
+        <p class="plan-line" id="plan-line">প্রথম full mock দিলেই এখানে আপনার আসল band দেখাবে।</p>
       </div>
 
       <div class="panel">
@@ -168,7 +168,7 @@ main{padding:28px 30px 44px}
           <div>
             <b>Live speaking practice</b>
             <p>আসল examiner-এর মতো প্রশ্ন, সাথে সাথে ভুল ধরিয়ে band feedback।</p>
-            <button type="button" onclick="location.href='./speaking.html'">কথা বলা শুরু করো 🎙️</button>
+            <button type="button" onclick="location.href='./speaking.html'">কথা বলা শুরু করুন</button>
           </div>
         </div>
       </div>
@@ -237,7 +237,7 @@ $('logout').onclick = async () => {
     if (bands.length) {
       const avg = bands.reduce((a,b)=>a+b,0)/bands.length;
       document.getElementById('cur-band').textContent = (Math.round(avg*2)/2).toFixed(1);
-      document.getElementById('plan-line').textContent = 'তোমার আসল progress — practice চালিয়ে যাও!';
+      document.getElementById('plan-line').textContent = 'আপনার আসল progress — practice চালিয়ে যান!';
     }
   } catch(e) {}
 })();

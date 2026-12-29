@@ -12,6 +12,6 @@
 IG.call('/api/content').then(d=>{
  window.MATS=d.materials;
  document.getElementById('list').innerHTML=d.materials.map((m,i)=>
-  `<div class="card mod" onclick="openMat(${i})"><p class="sub" style="margin:0">${m.module} • ${m.type} • FREE</p><h3 style="margin:8px 0">${m.title}</h3><p style="color:#5A6E64;font-weight:600">${m.desc}</p><p class="ok">পড়ো →</p></div>`).join('');
+  `<div class="card mod" onclick="openMat(${i})"><p class="sub" style="margin:0">${m.module} • ${m.type} • FREE</p><h3 style="margin:8px 0">${m.title}</h3><p style="color:#5A6E64;font-weight:600">${m.desc}</p><p class="ok">পড়ুন →</p></div>`).join('');
 }).catch(e=>{document.getElementById('list').innerHTML='<p class="err">'+e.message+'</p>'});
 </script><script src="./app-install.js"></script></body></html>

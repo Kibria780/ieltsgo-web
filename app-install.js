@@ -12,7 +12,7 @@
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
-  if (isStandalone) return; // already installed
+  if (isStandalone || location.pathname.endsWith('login.html')) return; // already installed
 
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   let deferredPrompt = null;
@@ -20,9 +20,9 @@
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.textContent = '📱 App install করুন';
-  btn.setAttribute('aria-label', 'IELTS Go app install করো');
+  btn.setAttribute('aria-label', 'IELTS Go app install করুন');
   btn.style.cssText =
-    'position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;' +
+    'position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;' +
     'border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;color:#fff;' +
     'background:linear-gradient(135deg,#12A173,#0B5C43);padding:13px 20px;border-radius:999px;' +
     'box-shadow:0 16px 34px rgba(11,92,67,.38);display:none';

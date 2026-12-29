@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./app.css"></head><body>
-<div class="layout"><div id="nav"></div><main class="main"><h1>📝 Practice</h1><p class="sub">Module বেছে নাও, practice করো, সাথে সাথে band score দেখো।</p>
+<div class="layout"><div id="nav"></div><main class="main"><h1>📝 Practice</h1><p class="sub">Module বেছে নিন, practice করো, সাথে সাথে band score দেখুন।</p>
 <div id="mods" class="grid"></div><div id="area"></div></main></div>
 <script src="./config.js"></script><script src="./app.js"></script>
 <script>document.getElementById('nav').innerHTML = IG.nav('practice.html'); IG.requireLogin();</script>
@@ -33,12 +33,12 @@ function startItem(mod,i){
   if(it.questions){
     html+=it.questions.map((q,qi)=>'<div class="q"><p>'+(qi+1)+'. '+q.q+'</p>'+
       q.options.map((o,oi)=>`<button class="opt" id="q${qi}o${oi}" onclick="pick(${qi},${oi})">${o}</button>`).join('')+'</div>').join('');
-    html+='<button class="btn red" onclick="submitQuiz()">Submit — band দেখো</button><div id="result"></div>';
+    html+='<button class="btn red" onclick="submitQuiz()">Submit — band দেখুন</button><div id="result"></div>';
   }
   if(it.task){
     html+='<div class="passage" style="margin-top:14px">'+it.task+'</div>'+
      '<textarea id="essay" placeholder="এখানে essay লেখো..."></textarea><p class="sub" id="wc">0 words</p>'+
-     '<button class="btn red" onclick="submitWriting()">AI feedback নাও (30 সেকেন্ড)</button><div id="result"></div>';
+     '<button class="btn red" onclick="submitWriting()">AI feedback নিন (30 সেকেন্ড)</button><div id="result"></div>';
   }
   if(it.topics){
     html+='<ul style="margin:14px 0 18px 20px;line-height:1.9;font-weight:600">'+it.topics.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
@@ -66,7 +66,7 @@ async function submitQuiz(){
 }
 async function submitWriting(){
   const essay=document.getElementById('essay').value;
-  document.getElementById('result').innerHTML='<p class="sub">⏳ Maria তোমার essay পড়ছে...</p>';
+  document.getElementById('result').innerHTML='<p class="sub">⏳ Maria আপনার essay পড়ছে...</p>';
   try{
     const r=await IG.call('/api/ai',{method:'POST',body:JSON.stringify({action:'writing',task:cur.item.task,essay})});
     if(r.band) await IG.call('/api/progress',{method:'POST',body:JSON.stringify({module:'writing',itemId:cur.item.id,band:r.band})});

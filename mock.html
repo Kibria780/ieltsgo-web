@@ -14,16 +14,16 @@ let CONTENT=null;
 IG.call('/api/content').then(d=>{CONTENT=d;
  document.getElementById('list').innerHTML=d.mockTests.map((m,i)=>
   `<div class="card"><h2>${m.title}</h2><p class="sub" style="margin:6px 0 14px">${m.desc} • ${m.minutes} minutes</p>
-   <button class="btn red" onclick="startMock(${i})">Mock শুরু করো →</button></div>`).join('')+
+   <button class="btn red" onclick="startMock(${i})">Mock শুরু করুন →</button></div>`).join('')+
   `<div class="card"><h2>🔴 Live Test</h2><p class="sub" style="margin:6px 0 14px">Maria-র সাথে live speaking test — examiner-এর মতো প্রশ্ন, সাথে সাথে correction।</p>
-   <a class="btn" href="./speaking.html">Live speaking শুরু করো</a></div>`;
+   <a class="btn" href="./speaking.html">Live speaking শুরু করুন</a></div>`;
 }).catch(e=>{document.getElementById('area').innerHTML='<p class="err">'+e.message+'</p>'});
 function startMock(i){
  const m=CONTENT.mockTests[i];
  document.getElementById('area').innerHTML='<div class="card"><h2>'+m.title+'</h2>'+
   '<p class="sub" style="margin:8px 0 16px">ধাপে ধাপে করো — প্রতিটা section শেষে band save হবে, শেষে Progress-এ overall report দেখবে।</p>'+
   m.sections.map(s=>`<p style="margin:10px 0"><a class="btn ghost" href="./practice.html">${s==='speaking'?'🎙️':'📝'} ${s[0].toUpperCase()+s.slice(1)} section</a></p>`).join('')+
-  '<p style="margin-top:16px"><a class="btn" href="./progress.html">📈 Overall band report দেখো</a></p></div>';
+  '<p style="margin-top:16px"><a class="btn" href="./progress.html">📈 Overall band report দেখুন</a></p></div>';
  window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
 }
 </script><script src="./app-install.js"></script></body></html>

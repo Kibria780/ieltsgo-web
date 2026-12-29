@@ -140,7 +140,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
 
     <div class="form-side">
       <h1 id="title">Welcome back! 👋</h1>
-      <p class="sub" id="subtitle">Login করে তোমার IELTS preparation চালিয়ে যাও, target band-এর কাছে পৌঁছাও।</p>
+      <p class="sub" id="subtitle">Login করে আপনার IELTS preparation চালিয়ে যান, target band-এর কাছে পৌঁছান।</p>
 
       <div class="tabs" id="tabs" role="tablist"><span class="thumb"></span>
         <button id="tab-login" class="on" type="button">Log In</button>
@@ -156,7 +156,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
 
       <form id="auth-form" novalidate>
         <div class="field" id="name-field" hidden>
-          <label for="name">তোমার নাম</label>
+          <label for="name">আপনার নাম</label>
           <div class="box"><span class="ic">👤</span><input id="name" type="text" autocomplete="name" placeholder="যেমন: Rahim Uddin"></div>
         </div>
         <div class="field">
@@ -182,7 +182,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
         </ul>
       </div>
 
-      <p class="switch-line" id="switch-line">নতুন student? <button type="button" id="switch-btn">Free account খোলো</button></p>
+      <p class="switch-line" id="switch-line">নতুন student? <button type="button" id="switch-btn">Free account খুলুন</button></p>
       
     </div>
   </div>
@@ -199,14 +199,14 @@ function setMode(m){
   $('name-field').hidden = m!=='register';
   $('pass-hint').hidden = m!=='register';
   $('free-strip').hidden = m!=='register';
-  $('title').textContent = m==='login' ? 'Welcome back! 👋' : 'Free account খোলো 🎉';
+  $('title').textContent = m==='login' ? 'Welcome back! 👋' : 'Free account খুলুন 🎉';
   $('subtitle').textContent = m==='login'
-    ? 'Login করে তোমার IELTS preparation চালিয়ে যাও, target band-এর কাছে পৌঁছাও।'
-    : '১ মিনিটে account খোলো — card লাগবে না, প্রথম full mock সম্পূর্ণ free।';
-  $('submit').textContent = m==='login' ? 'Log In →' : 'Free শুরু করো →';
+    ? 'Login করে আপনার IELTS preparation চালিয়ে যান, target band-এর কাছে পৌঁছান।'
+    : '১ মিনিটে account খুলুন — card লাগবে না, প্রথম full mock সম্পূর্ণ free।';
+  $('submit').textContent = m==='login' ? 'Log In →' : 'Free শুরু করুন →';
   $('password').autocomplete = m==='login' ? 'current-password' : 'new-password';
   $('switch-line').innerHTML = m==='login'
-    ? 'নতুন student? <button type="button" id="switch-btn">Free account খোলো</button>'
+    ? 'নতুন student? <button type="button" id="switch-btn">Free account খুলুন</button>'
     : 'আগেই account আছে? <button type="button" id="switch-btn">Log In করো</button>';
   $('switch-btn').onclick = () => setMode(m==='login' ? 'register' : 'login');
   showMsg('');
@@ -257,14 +257,14 @@ $('auth-form').addEventListener('submit', async e => {
   } catch(err) {
     showMsg(err.message || 'Internet connection check করে আবার চেষ্টা করো।', 'err');
     btn.disabled = false;
-    btn.textContent = mode === 'login' ? 'Log In →' : 'Free শুরু করো →';
+    btn.textContent = mode === 'login' ? 'Log In →' : 'Free শুরু করুন →';
   }
 });
 // Already logged in? Show it.
 if(localStorage.getItem('ieltsgo_session')){
   try {
     const u = JSON.parse(localStorage.getItem('ieltsgo_user') || '{}');
-    if(u.email) showMsg('তুমি login করা আছো (' + u.email + ') — app-এ যেতে Log In চাপো বা Home-এ যাও।', 'ok');
+    if(u.email) showMsg('আপনি login করা আছো (' + u.email + ') — app-এ যেতে Log In চাপো বা Home-এ যাও।', 'ok');
   } catch(e){}
 }
 </script>
