@@ -97,6 +97,33 @@ function avatarTalk(on){
   if(on){vid.play().catch(()=>{});}else{vid.pause();vid.currentTime=0;}
   avatarState.textContent=on?'🔊 Maria বলছে...':(listening?'🎤 Maria শুনছে...':'Maria প্রস্তুত');
 }
+
+// ---- Free viseme sync: mouth timing follows spoken words ----
+let syncTimers=[];
+function clearSync(){syncTimers.forEach(clearTimeout);syncTimers=[];}
+function visemeSync(text){
+  clearSync();
+  const vid=document.getElementById('mariaVideo');
+  const words=text.split(/\s+/).filter(Boolean);
+  // estimate speech timing: ~2.6 words/sec at rate .96, longer pause at punctuation
+  let t=0;
+  words.forEach(w=>{
+    const vowels=(w.match(/[aeiouy]/gi)||[]).length;
+    const dur=Math.max(160, w.length*52);
+    const at=t;
+    syncTimers.push(setTimeout(()=>{
+      // mouth opens wider/faster on vowel-heavy words, slows on closed sounds
+      vid.playbackRate = vowels>=3 ? 1.35 : vowels===2 ? 1.12 : vowels===1 ? 0.92 : 0.7;
+      if(vid.paused) vid.play().catch(()=>{});
+    },at));
+    t+=dur;
+    if(/[,;:]$/.test(w)){ const p=t; syncTimers.push(setTimeout(()=>{vid.pause();},p)); t+=260;
+      syncTimers.push(setTimeout(()=>{vid.play().catch(()=>{});},t)); }
+    if(/[.?!]$/.test(w)){ const p=t; syncTimers.push(setTimeout(()=>{vid.pause();},p)); t+=430;
+      syncTimers.push(setTimeout(()=>{vid.play().catch(()=>{});},t)); }
+  });
+}
+
 function speak(text,done){
   try{
     speechSynthesis.cancel();
@@ -104,8 +131,9 @@ function speak(text,done){
     const u=new SpeechSynthesisUtterance(clean);
     const v=pickVoice(); if(v)u.voice=v;
     u.lang='en-GB'; u.rate=.96;
-    face.classList.add('talking'); setStatus('🔊 Maria বলছে...'); avatarTalk(true);
-    u.onend=u.onerror=()=>{avatarTalk(false);face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপো');if(done)done();};
+    face.classList.add('talking'); setStatus('🔊 Maria বলছে...'); avatarTalk(true); visemeSync(clean);
+    u.onend=u.onerror=()=>{clearSync();avatarTalk(false);face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপো');if(done)done();};
+    u.onboundary=e=>{ if(e.name==='word'||e.charIndex!==undefined){ const vid=document.getElementById('mariaVideo'); if(vid.paused)vid.play().catch(()=>{}); } };
     speechSynthesis.speak(u);
   }catch(e){ if(done)done(); }
 }
