@@ -6,9 +6,10 @@ body{font-family:"Anek Bangla","Manrope",system-ui,sans-serif;background:#F2FAF5
 .brand img{width:38px;height:38px;border-radius:10px}
 .brand span{color:#12A173}
 .side nav{display:flex;flex-direction:column;gap:6px}
-.side nav a{padding:11px 14px;border-radius:12px;text-decoration:none;color:#33544A;font-weight:700}
-.side nav a:hover{background:#E7F6EE}
-.side nav a.on{background:linear-gradient(135deg,#12805C,#0B5C43);color:#fff}
+.side nav a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;text-decoration:none;color:#33544A;font-weight:800;transition:all .22s;border:1px solid transparent}
+.side nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side nav a:hover{background:#EAF7F0;transform:translateX(4px);color:#0B5C43}
+.side nav a.on{background:linear-gradient(135deg,#14A173,#0B5C43);color:#fff;box-shadow:0 12px 26px rgba(11,92,67,.32)}
 .logout{margin-top:auto;border:1.5px solid #DCEEE3;background:#fff;padding:11px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:#B3261E}
 .main{padding:28px;max-width:980px;width:100%;margin:0 auto}
 h1{font-family:Manrope,"Anek Bangla",sans-serif;font-size:30px;margin-bottom:6px}

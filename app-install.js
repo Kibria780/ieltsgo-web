@@ -1,5 +1,5 @@
 // IELTS Go — Android + iOS install support.
-// Registers the service worker and shows an "App install করো" button:
+// Registers the service worker and shows an "App install করুন" button:
 //  - Android/Chrome: native install prompt (beforeinstallprompt)
 //  - iOS Safari: instructions (Share -> Add to Home Screen)
 (function () {
@@ -19,7 +19,7 @@
 
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.textContent = '📱 App install করো';
+  btn.textContent = '📱 App install করুন';
   btn.setAttribute('aria-label', 'IELTS Go app install করো');
   btn.style.cssText =
     'position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;' +
