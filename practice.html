@@ -26,9 +26,10 @@ function openModule(mod){
 }
 function startItem(mod,i){
   cur={mod,item:CONTENT.practice[mod][i]}; chosen=[];
-  const it=cur.item; let html='<div class="card"><h2>'+it.title+'</h2>';
+  const it=cur.item; let html='<div class="card"><div class="row" style="justify-content:space-between"><h2>'+it.title+'</h2><b id="timer" style="font-family:Manrope">⏱ 00:00</b></div>';
+  clearInterval(window._tm);let sec=0;window._tm=setInterval(()=>{sec++;const t=document.getElementById('timer');if(t)t.textContent='⏱ '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');},1000);
   if(it.audioText) html+='<p class="sub" style="margin-top:8px">🎧 Audio শুনে উত্তর দাও:</p><button class="btn ghost" onclick="speakText()">▶ Play audio</button>';
-  if(it.passage) html+='<div class="passage" style="margin-top:14px">'+it.passage+'</div>';
+  if(it.passage) html+='<p class="sub" style="margin-top:10px">🖍️ লেখা select করলেই highlight হবে</p><div class="passage" id="passage" style="margin-top:6px">'+it.passage+'</div>';
   if(it.questions){
     html+=it.questions.map((q,qi)=>'<div class="q"><p>'+(qi+1)+'. '+q.q+'</p>'+
       q.options.map((o,oi)=>`<button class="opt" id="q${qi}o${oi}" onclick="pick(${qi},${oi})">${o}</button>`).join('')+'</div>').join('');
@@ -49,6 +50,10 @@ function startItem(mod,i){
   if(ta) ta.oninput=()=>{document.getElementById('wc').textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' words';};
   window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
 }
+document.addEventListener('mouseup',()=>{const s=window.getSelection();if(!s||s.isCollapsed)return;
+ const r=s.getRangeAt(0);const pg=document.getElementById('passage');
+ if(pg&&pg.contains(r.commonAncestorContainer)){const mark=document.createElement('mark');mark.style.background='#FFE58A';
+ try{r.surroundContents(mark);}catch(e){} s.removeAllRanges();}});
 function speakText(){const u=new SpeechSynthesisUtterance(cur.item.audioText);u.lang='en-GB';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}
 function pick(qi,oi){chosen[qi]=oi;cur.item.questions[qi].options.forEach((_,i)=>document.getElementById('q'+qi+'o'+i).classList.toggle('sel',i===oi));}
 async function submitQuiz(){
