@@ -232,25 +232,35 @@ h2{font-size:clamp(30px,4.6vw,44px)}
 @media(max-width:980px){.stats-bar{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.stats-bar{grid-template-columns:1fr}}
 
-/* Pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;align-items:stretch}
-.plan{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:36px 29px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.plan:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
-.plan h3{font-size:22px;margin-bottom:6px}
-.plan .for{color:var(--muted);font-size:15px;margin-bottom:22px}
-.price{font-family:"Noto Serif Bengali",serif;font-size:48px;font-weight:800;color:var(--pine);line-height:1.1}
-.price small{font-size:16px;color:var(--muted);font-weight:600;font-family:"Anek Bangla",sans-serif}
-.plan ul{list-style:none;margin:27px 0 31px;display:flex;flex-direction:column;gap:11px;font-size:16.5px;flex:1}
-.plan ul li{display:flex;gap:10px}
-.plan .tick{color:var(--emerald);font-weight:800}
-.plan .btn{width:100%}
-.plan.hot{background:radial-gradient(420px 260px at 85% -10%,rgba(233,161,59,.30),transparent 60%),linear-gradient(165deg,#0E7A5F,var(--pine) 55%,#06382A);border-color:var(--pine);color:#E4F2E9;position:relative;box-shadow:var(--shadow-lg)}
-.plan.hot h3,.plan.hot .price{color:#FCFEFC}
-.plan.hot .for,.plan.hot .price small{color:#B9DCC8}
-.plan.hot .tick{color:var(--gold-bright)}
-.plan.hot .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#3A2403;font-weight:800;font-size:14px;padding:5px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px rgba(233,161,59,.45)}
-.pay-note{text-align:center;color:var(--muted);margin-top:32px;font-size:15.5px}
-@media(max-width:900px){.price-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}.plan.hot{order:-1}}
+/* Pricing — premium product cards */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:58px;align-items:stretch}
+.plan{position:relative;background:linear-gradient(170deg,#FFFFFF,#F4FAF6);border:1.5px solid var(--line);border-radius:28px;padding:38px 30px 32px;display:flex;flex-direction:column;
+  box-shadow:0 18px 44px rgba(11,92,67,.09);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.plan::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:28px 28px 0 0;background:linear-gradient(90deg,var(--emerald),#7BE3B4)}
+.plan:hover{transform:translateY(-9px);box-shadow:0 32px 64px rgba(11,92,67,.17)}
+.plan h3{font-family:"Manrope","Anek Bangla",sans-serif;font-size:25px;font-weight:800;letter-spacing:-.01em;margin-bottom:7px}
+.plan .for{color:var(--muted);font-size:15.5px;font-weight:600;margin-bottom:24px}
+.price{font-family:"Manrope","Anek Bangla",sans-serif;font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-.02em;
+  background:linear-gradient(120deg,var(--pine),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price small{font-size:17px;font-weight:700;-webkit-text-fill-color:var(--muted)}
+.per-day{margin-top:7px;font-size:14.5px;font-weight:700;color:var(--emerald)}
+.plan ul{list-style:none;margin:28px 0 32px;display:flex;flex-direction:column;gap:14px;font-size:16.5px;font-weight:600;flex:1}
+.plan ul li{display:flex;gap:11px;align-items:flex-start;line-height:1.45}
+.plan .tick{flex:none;width:23px;height:23px;border-radius:50%;background:var(--mint);color:var(--pine);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.plan .btn{width:100%;font-size:17.5px;padding:16px}
+.plan.hot{background:radial-gradient(460px 300px at 85% -12%,rgba(233,161,59,.38),transparent 62%),linear-gradient(165deg,#0E7A5F,var(--pine) 55%,#06382A);
+  border-color:transparent;color:#E4F2E9;box-shadow:0 36px 74px rgba(6,56,42,.36);transform:scale(1.035)}
+.plan.hot::before{background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--gold))}
+.plan.hot:hover{transform:scale(1.035) translateY(-9px)}
+.plan.hot h3{color:#FCFEFC}
+.plan.hot .price{background:linear-gradient(120deg,#FFFFFF,#B9F0D2);-webkit-background-clip:text;background-clip:text}
+.plan.hot .price small{-webkit-text-fill-color:#B9DCC8}
+.plan.hot .for{color:#B9DCC8}
+.plan.hot .per-day{color:var(--gold-bright)}
+.plan.hot .tick{background:rgba(255,255,255,.16);color:var(--gold-bright)}
+.plan.hot .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#3A2403;font-weight:800;font-size:14.5px;padding:7px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(233,161,59,.5)}
+.pay-note{text-align:center;color:var(--muted);margin-top:36px;font-size:15.5px;font-weight:600}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr;max-width:450px;margin-left:auto;margin-right:auto}.plan.hot{order:-1;transform:none}.plan.hot:hover{transform:translateY(-9px)}}
 
 /* FAQ */
 .faq{max-width:760px;margin:46px auto 0}
@@ -534,19 +544,21 @@ footer{padding:44px 0 112px;color:var(--muted);font-size:15px}
         <h3>Free</h3>
         <p class="for">নিজের অবস্থা যাচাই করতে</p>
         <div class="price">৳০</div>
+        <p class="per-day">সম্পূর্ণ free — card লাগবে না</p>
         <ul>
           <li><span class="tick">✓</span> ১টা full mock test</li>
           <li><span class="tick">✓</span> ১টা AI Writing check</li>
           <li><span class="tick">✓</span> ১টা AI Speaking check</li>
           <li><span class="tick">✓</span> Overall band report</li>
         </ul>
-        <a class="btn btn-ghost" href="#">Free শুরু করো</a>
+        <a class="btn btn-green" href="./login.html">Free শুরু করো →</a>
       </div>
       <div class="plan hot reveal">
         <span class="badge">সবচেয়ে জনপ্রিয়</span>
         <h3>Pro</h3>
         <p class="for">পরীক্ষার আগের সিরিয়াস preparation</p>
         <div class="price">৳৪৯৯ <small>/ ৩০ দিন</small></div>
+        <p class="per-day">দিনে মাত্র ৳১৭ — এক কাপ চায়ের দামে</p>
         <ul>
           <li><span class="tick">✓</span> সব mock test unlimited</li>
           <li><span class="tick">✓</span> Live AI speaking coach</li>
@@ -554,19 +566,20 @@ footer{padding:44px 0 112px;color:var(--muted);font-size:15px}
           <li><span class="tick">✓</span> Coach Notes + progress history</li>
           <li><span class="tick">✓</span> Android app</li>
         </ul>
-        <a class="btn btn-red" href="#">Pro নাও — bKash</a>
+        <a class="btn btn-red" href="./login.html">প্ল্যান কিনুন →</a>
       </div>
       <div class="plan reveal">
         <h3>Basic</h3>
         <p class="for">নিয়মিত practice-এর জন্য</p>
         <div class="price">৳২৯৯ <small>/ ৩০ দিন</small></div>
+        <p class="per-day">দিনে মাত্র ৳১০</p>
         <ul>
           <li><span class="tick">✓</span> সব mock test</li>
           <li><span class="tick">✓</span> AI Writing/Speaking check</li>
           <li><span class="tick">✓</span> Coach Notes + streak</li>
           <li><span class="tick">✓</span> Android app</li>
         </ul>
-        <a class="btn btn-ghost" href="#">Basic নাও — bKash</a>
+        <a class="btn btn-green" href="./login.html">প্ল্যান কিনুন →</a>
       </div>
     </div>
     <p class="pay-note reveal">bKash / Nagad / Rocket — payment হলেই সাথে সাথে চালু। যেকোনো সময় বন্ধ করা যায়।</p>
