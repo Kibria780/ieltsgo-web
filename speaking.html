@@ -82,7 +82,7 @@ const chat=document.getElementById('chat'), live=document.getElementById('live')
       face=document.getElementById('face'), errEl=document.getElementById('err');
 let history=[], rec=null, listening=false, finalText='', silenceTimer=null, busy=false;
 
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth'});return d;}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);document.getElementById('avatarWrap').scrollIntoView({behavior:'smooth',block:'center'});return d;}
 function setStatus(t){statusEl.textContent=t;}
 
 function pickVoice(){
@@ -100,11 +100,11 @@ const mouthEl=document.getElementById('mouth'), headG=document.getElementById('h
       avatarState=document.getElementById('avatarState');
 let lipTimer=null, gestureTimer=null, talking=false;
 const MOUTHS=[
- 'M128 178 Q150 194 172 178 Q150 186 128 178Z',
- 'M130 176 Q150 202 170 176 Q150 190 130 176Z',
- 'M134 174 Q150 206 166 174 Q150 188 134 174Z',
- 'M126 180 Q150 190 174 180 Q150 184 126 180Z',
- 'M132 175 Q150 196 168 175 Q150 186 132 175Z'];
+ 'M126 177 Q150 196 174 177 Q150 187 126 177Z',
+ 'M128 174 Q150 212 172 174 Q150 192 128 174Z',
+ 'M134 172 Q150 218 166 172 Q150 190 134 172Z',
+ 'M124 180 Q150 192 176 180 Q150 185 124 180Z',
+ 'M130 173 Q150 204 170 173 Q150 188 130 173Z'];
 function setMouth(i){mouthEl.setAttribute('d',MOUTHS[i]);}
 function avatarTalk(on){
   talking=on;
@@ -112,10 +112,10 @@ function avatarTalk(on){
   if(on){
     avatarState.textContent='🔊 Maria বলছে...';
     let i=0;
-    lipTimer=setInterval(()=>{ i=(i+1)%MOUTHS.length; setMouth(i); },130);
-    const gestures=[()=>{armR.style.transform='rotate(-38deg)';armL.style.transform='rotate(6deg)';headG.style.transform='rotate(2.5deg)';},
-      ()=>{armR.style.transform='rotate(-12deg)';armL.style.transform='rotate(24deg)';headG.style.transform='rotate(-2.5deg)';},
-      ()=>{armR.style.transform='rotate(-52deg)';armL.style.transform='rotate(10deg)';headG.style.transform='translateY(3px)';},
+    lipTimer=setInterval(()=>{ i=(i+1)%MOUTHS.length; setMouth(i); },115);
+    const gestures=[()=>{armR.style.transform='rotate(-38deg)';armL.style.transform='rotate(6deg)';headG.style.transform='rotate(4deg)';},
+      ()=>{armR.style.transform='rotate(-12deg)';armL.style.transform='rotate(24deg)';headG.style.transform='rotate(-4deg)';},
+      ()=>{armR.style.transform='rotate(-52deg)';armL.style.transform='rotate(10deg)';headG.style.transform='translateY(5px) rotate(2deg)';},
       ()=>{armR.style.transform='rotate(-20deg)';armL.style.transform='rotate(30deg)';headG.style.transform='rotate(0deg)';}];
     let g=0; gestures[0]();
     gestureTimer=setInterval(()=>{ g=(g+1)%gestures.length; gestures[g](); },1400);
