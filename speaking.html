@@ -71,6 +71,7 @@
 <h3 style="margin-bottom:6px">Coach Notes — আপনার Progress Report</h3>
 <p class="sub" id="coachSummary">এখনো কোনো ভুল ধরা পড়েনি। কথা বলা শুরু করুন, Maria প্রতিটা ভুল এখানে নোট করে রাখবে।</p>
 <div id="coachStats" style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0"></div>
+<div id="coachChart" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:14px 0"></div>
 <div id="coachList"></div>
 <button class="btn ghost" id="coachClear" style="margin-top:10px">Notes মুছে ফেলুন</button>
 </div>
@@ -218,9 +219,38 @@ function coachRender(){
     : 'এখনো কোনো ভুল ধরা পড়েনি। কথা বলা শুরু করুন, Maria প্রতিটা ভুল এখানে নোট করে রাখবে।';
   const stat=(label,val)=>`<div style="flex:1;min-width:110px;background:linear-gradient(180deg,#F2FAF5,#E4F4EA);border:1px solid #CFE9DA;border-radius:16px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0B5C43">${val}</div><div style="font-weight:700;color:#5A6E64;font-size:13px">${label}</div></div>`;
   document.getElementById('coachStats').innerHTML=stat('মোট উত্তর',c.answers)+stat('মোট ভুল',total)+stat('প্রতি উত্তরে ভুল',per);
+  coachChartRender(c);
   document.getElementById('coachList').innerHTML=c.mistakes.slice().reverse().slice(0,30).map(m=>
     `<div style="border-left:4px solid #F0566B;background:#FFF7F8;border-radius:10px;padding:10px 14px;margin:8px 0"><b style="color:#D7263D">${m.wrong}</b> → <b style="color:#0B5C43">${m.right}</b>${m.why?` <span style="color:#5A6E64">(${m.why})</span>`:''}</div>`).join('');
 }
+
+function coachCategory(m){
+  const s=((m.why||'')+' '+m.wrong+' '+m.right).toLowerCase();
+  if(/tense|perfect|past|present|future/.test(s))return'Tense';
+  if(/verb|agreement|subject/.test(s))return'Subject-Verb';
+  if(/plural|singular|noun/.test(s))return'Noun / Plural';
+  if(/article|a |an |the /.test(s))return'Article';
+  if(/preposition| in | on | at | to /.test(s))return'Preposition';
+  if(/vocab|word|spelling/.test(s))return'Vocabulary';
+  return'Grammar';
+}
+function coachChartRender(c){
+  const el=document.getElementById('coachChart');
+  if(!c.mistakes.length){el.innerHTML='';return;}
+  const counts={};
+  c.mistakes.forEach(m=>{const k=coachCategory(m);counts[k]=(counts[k]||0)+1;});
+  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const colors=['#0B5C43','#14A173','#F0566B','#F5A623','#4A90D9','#9B59B6','#E67E22'];
+  const total=c.mistakes.length;let acc=0;const R=70,C=2*Math.PI*R;
+  const segs=entries.map(([k,v],i)=>{
+    const frac=v/total, dash=frac*C, off=-acc*C; acc+=frac;
+    return `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="30" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"/>`;
+  }).join('');
+  const legend=entries.map(([k,v],i)=>
+    `<div style="display:flex;align-items:center;gap:9px;font-weight:700;margin:5px 0"><span style="width:14px;height:14px;border-radius:4px;background:${colors[i%colors.length]};flex:none"></span>${k}<span style="margin-left:auto;color:#5A6E64">${v}টি (${Math.round(v/total*100)}%)</span></div>`).join('');
+  el.innerHTML=`<svg width="180" height="180" viewBox="0 0 180 180" style="flex:none">${segs}<text x="90" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#0B5C43">${total}</text><text x="90" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#5A6E64">মোট ভুল</text></svg><div style="flex:1;min-width:200px"><b style="display:block;margin-bottom:8px">কোন জায়গায় বেশি ভুল হচ্ছে</b>${legend}</div>`;
+}
+
 function coachRecord(reply){
   const c=coachLoad(); c.answers++;
   const sec=(reply.split('✏️')[1]||'').split('💬')[0];
