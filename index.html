@@ -296,6 +296,32 @@ footer{padding:44px 0 112px;color:var(--muted);font-size:15px}
   .js .reveal{opacity:1;transform:none;filter:none}
   html{scroll-behavior:auto}
 }
+
+/* Mobile responsive fixes (Android + iOS) */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(max-width:560px){
+  .dash-in{grid-template-columns:1fr;min-height:0}
+  .dash-side{display:none}
+  .dash-main{padding:18px 16px 16px}
+  .dash-prog{grid-template-columns:88px minmax(0,1fr);gap:12px}
+  .dash-bars .row span:first-child{width:62px;font-size:12px}
+  .fc-a{left:6px;top:-30px;max-width:78vw}
+  .fc-b{right:6px;bottom:56px;max-width:78vw}
+  .float-card{padding:10px 13px;font-size:13px}
+  .hero h1{font-size:clamp(34px,10.5vw,44px)}
+  .section{padding-left:0;padding-right:0}
+  .stats-bar{padding:28px 22px}
+  .plan{padding:32px 23px 28px}
+  .price{font-size:48px}
+  .cta-banner{padding:38px 24px}
+  footer .wordmark{font-size:15vw}
+}
+@media(max-width:380px){
+  .nav-cta{padding:9px 13px;font-size:13.5px}
+  .brand{font-size:19px}
+  .dash-mods div{font-size:9.5px}
+}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#0B5C43">
