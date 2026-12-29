@@ -187,7 +187,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const box=document.getElementById('avatar3d');
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(32,box.clientWidth/340,.1,100);
-cam.position.set(0,1.52,2.5); cam.lookAt(0,1.38,0);
+cam.position.set(0,1.5,1.65); cam.lookAt(0,1.32,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setSize(box.clientWidth,340); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 box.appendChild(renderer.domElement);
@@ -197,7 +197,7 @@ const fill=new THREE.DirectionalLight(0xdff5e8,.6); fill.position.set(-2,2,2); s
 let bones={},base={},state={talking:false,listening:false},t0=performance.now();
 new GLTFLoader().load('./assets/maria-3d.glb',g=>{
   scene.add(g.scene);
-  g.scene.traverse(o=>{ if(o.isBone){bones[o.name]=o; base[o.name]=o.rotation.clone();} });
+  g.scene.traverse(o=>{ if(o.isBone){const k=o.name.replace('','').replace('mixamorig','');bones[k]=o; base[k]=o.rotation.clone();} });
   document.getElementById('avatarState').textContent='Maria প্রস্তুত';
 },undefined,()=>{document.getElementById('avatarState').textContent='3D avatar লোড হয়নি — net check করো';});
 function rot(name,x,y,z){const b=bones[name];if(!b)return;const r=base[name];b.rotation.set(r.x+x,r.y+y,r.z+z);}
@@ -205,26 +205,26 @@ function animate(){
   requestAnimationFrame(animate);
   const t=(performance.now()-t0)/1000;
   const breathe=Math.sin(t*1.6)*.012;
-  rot('mixamorig:Spine',breathe,0,0);
-  rot('mixamorig:Spine2',breathe*.7,Math.sin(t*.5)*.03,0);
+  rot('Spine',breathe,0,0);
+  rot('Spine2',breathe*.7,Math.sin(t*.5)*.03,0);
   if(state.talking){
-    rot('mixamorig:Head',Math.sin(t*5.2)*.055,Math.sin(t*1.7)*.14,Math.sin(t*2.3)*.05);
-    rot('mixamorig:Neck',Math.sin(t*5.2)*.03,Math.sin(t*1.7)*.06,0);
-    rot('mixamorig:RightArm',Math.sin(t*2.1)*.22,0,-.55+Math.sin(t*2.1)*.28);
-    rot('mixamorig:RightForeArm',-.5+Math.sin(t*3.1)*.35,0,0);
-    rot('mixamorig:LeftArm',Math.cos(t*1.8)*.18,0,.55-Math.cos(t*1.8)*.24);
-    rot('mixamorig:LeftForeArm',-.45+Math.cos(t*2.7)*.3,0,0);
+    rot('Head',Math.sin(t*5.2)*.055,Math.sin(t*1.7)*.14,Math.sin(t*2.3)*.05);
+    rot('Neck',Math.sin(t*5.2)*.03,Math.sin(t*1.7)*.06,0);
+    rot('RightArm',Math.sin(t*2.1)*.22,0,-1.15+Math.sin(t*2.1)*.3);
+    rot('RightForeArm',-.5+Math.sin(t*3.1)*.35,0,0);
+    rot('LeftArm',Math.cos(t*1.8)*.18,0,1.15-Math.cos(t*1.8)*.26);
+    rot('LeftForeArm',-.45+Math.cos(t*2.7)*.3,0,0);
   }else if(state.listening){
-    rot('mixamorig:Head',.04,Math.sin(t*.8)*.05,.09);
-    rot('mixamorig:Neck',.02,0,.04);
-    rot('mixamorig:RightArm',0,0,-.12); rot('mixamorig:LeftArm',0,0,.12);
-    rot('mixamorig:RightForeArm',-.25,0,0); rot('mixamorig:LeftForeArm',-.25,0,0);
+    rot('Head',.04,Math.sin(t*.8)*.05,.09);
+    rot('Neck',.02,0,.04);
+    rot('RightArm',0,0,-1.25); rot('LeftArm',0,0,1.25);
+    rot('RightForeArm',-.25,0,0); rot('LeftForeArm',-.25,0,0);
   }else{
-    rot('mixamorig:Head',Math.sin(t*1.1)*.02,Math.sin(t*.6)*.07,Math.sin(t*.8)*.02);
-    rot('mixamorig:Neck',0,Math.sin(t*.6)*.03,0);
-    rot('mixamorig:RightArm',Math.sin(t*1.6)*.02,0,-.1);
-    rot('mixamorig:LeftArm',Math.sin(t*1.6)*.02,0,.1);
-    rot('mixamorig:RightForeArm',-.18,0,0); rot('mixamorig:LeftForeArm',-.18,0,0);
+    rot('Head',Math.sin(t*1.1)*.02,Math.sin(t*.6)*.07,Math.sin(t*.8)*.02);
+    rot('Neck',0,Math.sin(t*.6)*.03,0);
+    rot('RightArm',Math.sin(t*1.6)*.02,0,-1.28);
+    rot('LeftArm',Math.sin(t*1.6)*.02,0,1.28);
+    rot('RightForeArm',-.18,0,0); rot('LeftForeArm',-.18,0,0);
   }
   renderer.render(scene,cam);
 }
