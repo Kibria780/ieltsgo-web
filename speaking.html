@@ -34,31 +34,8 @@
 </div>
 <div class="card">
 <div class="avatar-wrap" id="avatarWrap">
-<svg id="mariaSvg" viewBox="0 0 300 340" width="240" height="272" aria-label="Maria avatar">
-  <defs><linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12A173"/><stop offset="1" stop-color="#0B5C43"/></linearGradient></defs>
-  <ellipse cx="150" cy="326" rx="86" ry="10" fill="rgba(11,92,67,.15)"/>
-  <g id="bodyG">
-    <path d="M92 340 C92 268 112 238 150 238 C188 238 208 268 208 340 Z" fill="url(#dress)"/>
-    <path d="M132 244 L150 268 L168 244 L160 238 L140 238 Z" fill="#fff"/>
-    <g id="armL"><path d="M100 256 C72 282 62 306 66 330" stroke="#0B5C43" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="67" cy="332" r="11" fill="#F2C49B"/></g>
-    <g id="armR"><path d="M200 256 C228 282 238 306 234 330" stroke="#0B5C43" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="233" cy="332" r="11" fill="#F2C49B"/></g>
-    <rect x="136" y="206" width="28" height="38" rx="12" fill="#E8B48C"/>
-  </g>
-  <g id="headG">
-    <path d="M78 128 C72 52 108 22 150 22 C192 22 228 52 222 128 L228 216 C214 224 204 210 202 178 L198 108 C186 78 168 66 150 66 C132 66 114 78 102 108 L98 178 C96 210 86 224 72 216 Z" fill="#3B2416"/>
-    <ellipse cx="150" cy="132" rx="56" ry="66" fill="#F2C49B"/>
-    <path d="M94 118 C96 66 122 44 150 44 C178 44 204 66 206 118 C192 84 172 70 150 70 C128 70 108 84 94 118Z" fill="#3B2416"/>
-    <g id="browL"><path d="M112 118 Q126 110 140 117" stroke="#3B2416" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-    <g id="browR"><path d="M160 117 Q174 110 188 118" stroke="#3B2416" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-    <g id="eyeL"><ellipse cx="126" cy="134" rx="10" ry="11" fill="#fff"/><circle cx="126" cy="135" r="5.5" fill="#2A1A10"/><circle cx="128" cy="133" r="1.8" fill="#fff"/></g>
-    <g id="eyeR"><ellipse cx="174" cy="134" rx="10" ry="11" fill="#fff"/><circle cx="174" cy="135" r="5.5" fill="#2A1A10"/><circle cx="176" cy="133" r="1.8" fill="#fff"/></g>
-    <path d="M150 140 Q146 156 150 160 Q155 163 158 160" stroke="#D99E6E" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="108" cy="162" rx="12" ry="7" fill="#F0A58E" opacity=".55"/>
-    <ellipse cx="192" cy="162" rx="12" ry="7" fill="#F0A58E" opacity=".55"/>
-    <g id="mouthG"><path id="mouth" d="M128 178 Q150 194 172 178 Q150 186 128 178Z" fill="#B84A5A"/></g>
-  </g>
-</svg>
-<div class="avatar-state" id="avatarState">Maria প্রস্তুত</div>
+<div id="avatar3d" style="height:340px;border-radius:18px;background:linear-gradient(180deg,#EAF7F0,#D8EFE2);overflow:hidden"></div>
+<div class="avatar-state" id="avatarState">Maria লোড হচ্ছে...</div>
 </div>
 
   <div class="maria-head"><div class="maria-face" id="face">👩‍🏫</div>
@@ -93,43 +70,14 @@ function pickVoice(){
       || vs.find(v=>/^en/i.test(v.lang));
 }
 
-// ---- Live avatar engine ----
-const mouthEl=document.getElementById('mouth'), headG=document.getElementById('headG'),
-      armR=document.getElementById('armR'), armL=document.getElementById('armL'),
-      eyeL=document.getElementById('eyeL'), eyeR=document.getElementById('eyeR'),
-      avatarState=document.getElementById('avatarState');
-let lipTimer=null, gestureTimer=null, talking=false;
-const MOUTHS=[
- 'M126 177 Q150 196 174 177 Q150 187 126 177Z',
- 'M128 174 Q150 212 172 174 Q150 192 128 174Z',
- 'M134 172 Q150 218 166 172 Q150 190 134 172Z',
- 'M124 180 Q150 192 176 180 Q150 185 124 180Z',
- 'M130 173 Q150 204 170 173 Q150 188 130 173Z'];
-function setMouth(i){mouthEl.setAttribute('d',MOUTHS[i]);}
+// ---- Live 3D avatar engine ----
+const avatarState=document.getElementById('avatarState');
+let talking=false;
 function avatarTalk(on){
   talking=on;
-  clearInterval(lipTimer); clearInterval(gestureTimer);
-  if(on){
-    avatarState.textContent='🔊 Maria বলছে...';
-    let i=0;
-    lipTimer=setInterval(()=>{ i=(i+1)%MOUTHS.length; setMouth(i); },115);
-    const gestures=[()=>{armR.style.transform='rotate(-38deg)';armL.style.transform='rotate(6deg)';headG.style.transform='rotate(4deg)';},
-      ()=>{armR.style.transform='rotate(-12deg)';armL.style.transform='rotate(24deg)';headG.style.transform='rotate(-4deg)';},
-      ()=>{armR.style.transform='rotate(-52deg)';armL.style.transform='rotate(10deg)';headG.style.transform='translateY(5px) rotate(2deg)';},
-      ()=>{armR.style.transform='rotate(-20deg)';armL.style.transform='rotate(30deg)';headG.style.transform='rotate(0deg)';}];
-    let g=0; gestures[0]();
-    gestureTimer=setInterval(()=>{ g=(g+1)%gestures.length; gestures[g](); },1400);
-  }else{
-    setMouth(0);
-    armR.style.transform='rotate(0deg)'; armL.style.transform='rotate(0deg)'; headG.style.transform='rotate(0deg)';
-    avatarState.textContent=listening?'🎤 Maria শুনছে...':'Maria প্রস্তুত';
-  }
+  if(window.Maria3D) Maria3D.setTalking(on);
+  avatarState.textContent=on?'🔊 Maria বলছে...':(listening?'🎤 Maria শুনছে...':'Maria প্রস্তুত');
 }
-// blink + idle breathing
-setInterval(()=>{ [eyeL,eyeR].forEach(e=>e.style.transform='scaleY(.08)'); [eyeL,eyeR].forEach(e=>e.style.transformOrigin='150px 134px');
-  setTimeout(()=>[eyeL,eyeR].forEach(e=>e.style.transform='scaleY(1)'),140); },3400);
-setInterval(()=>{ if(!talking&&!listening) headG.style.transform='translateY('+(Math.random()*2)+'px) rotate('+((Math.random()*2-1))+'deg)'; },2600);
-
 function speak(text,done){
   try{
     speechSynthesis.cancel();
@@ -169,7 +117,7 @@ function startListening(){
   finalText=''; live.textContent='';
   listening=true;
   micBtn.textContent='🔴 শুনছি... কথা শেষ হলে আবার চাপো / থামলেই পাঠিয়ে দেব';
-  micBtn.classList.add('rec'); setStatus('🎤 শুনছি — বলো'); avatarState.textContent='🎤 Maria শুনছে...'; headG.style.transform='rotate(3deg)';
+  micBtn.classList.add('rec'); setStatus('🎤 শুনছি — বলো'); avatarState.textContent='🎤 Maria শুনছে...'; if(window.Maria3D)Maria3D.setListening(true);
   rec.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
@@ -201,6 +149,7 @@ function stopListening(sendIt){
   micBtn.textContent='🎤 কথা বলা শুরু করো'; micBtn.classList.remove('rec');
   const text=finalText.trim()||live.textContent.trim();
   live.textContent='';
+  if(window.Maria3D)Maria3D.setListening(false);
   if(sendIt&&text){ send(text); }
   else setStatus('প্রস্তুত — mic চাপো');
 }
@@ -230,5 +179,57 @@ TOPICS.forEach((t,i)=>{
 });
 const greeting="Hello! I'm Maria, your IELTS speaking coach. Let's start with Part 1 — where is your hometown, and what do you like about it?";
 add(greeting,'maria'); history.push({role:'assistant',content:greeting});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const box=document.getElementById('avatar3d');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,box.clientWidth/340,.1,100);
+cam.position.set(0,1.52,2.5); cam.lookAt(0,1.38,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(box.clientWidth,340); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+box.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9fd8bb,1.15));
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(2,3,3); scene.add(key);
+const fill=new THREE.DirectionalLight(0xdff5e8,.6); fill.position.set(-2,2,2); scene.add(fill);
+let bones={},base={},state={talking:false,listening:false},t0=performance.now();
+new GLTFLoader().load('./assets/maria-3d.glb',g=>{
+  scene.add(g.scene);
+  g.scene.traverse(o=>{ if(o.isBone){bones[o.name]=o; base[o.name]=o.rotation.clone();} });
+  document.getElementById('avatarState').textContent='Maria প্রস্তুত';
+},undefined,()=>{document.getElementById('avatarState').textContent='3D avatar লোড হয়নি — net check করো';});
+function rot(name,x,y,z){const b=bones[name];if(!b)return;const r=base[name];b.rotation.set(r.x+x,r.y+y,r.z+z);}
+function animate(){
+  requestAnimationFrame(animate);
+  const t=(performance.now()-t0)/1000;
+  const breathe=Math.sin(t*1.6)*.012;
+  rot('mixamorig:Spine',breathe,0,0);
+  rot('mixamorig:Spine2',breathe*.7,Math.sin(t*.5)*.03,0);
+  if(state.talking){
+    rot('mixamorig:Head',Math.sin(t*5.2)*.055,Math.sin(t*1.7)*.14,Math.sin(t*2.3)*.05);
+    rot('mixamorig:Neck',Math.sin(t*5.2)*.03,Math.sin(t*1.7)*.06,0);
+    rot('mixamorig:RightArm',Math.sin(t*2.1)*.22,0,-.55+Math.sin(t*2.1)*.28);
+    rot('mixamorig:RightForeArm',-.5+Math.sin(t*3.1)*.35,0,0);
+    rot('mixamorig:LeftArm',Math.cos(t*1.8)*.18,0,.55-Math.cos(t*1.8)*.24);
+    rot('mixamorig:LeftForeArm',-.45+Math.cos(t*2.7)*.3,0,0);
+  }else if(state.listening){
+    rot('mixamorig:Head',.04,Math.sin(t*.8)*.05,.09);
+    rot('mixamorig:Neck',.02,0,.04);
+    rot('mixamorig:RightArm',0,0,-.12); rot('mixamorig:LeftArm',0,0,.12);
+    rot('mixamorig:RightForeArm',-.25,0,0); rot('mixamorig:LeftForeArm',-.25,0,0);
+  }else{
+    rot('mixamorig:Head',Math.sin(t*1.1)*.02,Math.sin(t*.6)*.07,Math.sin(t*.8)*.02);
+    rot('mixamorig:Neck',0,Math.sin(t*.6)*.03,0);
+    rot('mixamorig:RightArm',Math.sin(t*1.6)*.02,0,-.1);
+    rot('mixamorig:LeftArm',Math.sin(t*1.6)*.02,0,.1);
+    rot('mixamorig:RightForeArm',-.18,0,0); rot('mixamorig:LeftForeArm',-.18,0,0);
+  }
+  renderer.render(scene,cam);
+}
+animate();
+addEventListener('resize',()=>{cam.aspect=box.clientWidth/340;cam.updateProjectionMatrix();renderer.setSize(box.clientWidth,340);});
+window.Maria3D={setTalking:v=>state.talking=v,setListening:v=>state.listening=v};
 </script>
 <script src="./app-install.js"></script></body></html>
