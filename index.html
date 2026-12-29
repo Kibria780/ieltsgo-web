@@ -56,11 +56,12 @@ h2{font-size:clamp(30px,4.6vw,44px)}
 .brand{display:flex;align-items:center;gap:11px;font-family:"Manrope",sans-serif;font-weight:800;font-size:25px;color:var(--ink)}
 .brand img{width:43px;height:43px;border-radius:11px}
 .brand .go{color:var(--pine-2)}
-.nav-links{display:flex;gap:34px;font-weight:600;color:var(--muted)}
-.nav-links a{position:relative;padding:4px 0}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2.5px;width:0;background:var(--emerald);border-radius:99px;transition:width .3s var(--ease)}
-.nav-links a:hover,.nav-links a.on{color:var(--pine)}
-.nav-links a:hover::after,.nav-links a.on::after{width:100%}
+.nav-links{display:flex;gap:9px;font-weight:700;align-items:center}
+.nav-links a{padding:9px 17px;white-space:nowrap;line-height:1.2;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.75);color:#33544A;font-size:15px;
+  box-shadow:0 4px 12px rgba(11,92,67,.06);transition:all .25s var(--ease)}
+.nav-links a:hover{border-color:var(--emerald);color:var(--pine);background:var(--mint);transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,92,67,.14)}
+.nav-links a.on{background:linear-gradient(135deg,#12805C,var(--pine));border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(11,92,67,.3)}
+.nav-links a:active{transform:translateY(0) scale(.97)}
 .nav-actions{display:flex;gap:12px;align-items:center}
 .nav-cta{padding:11px 22px;min-height:48px;font-size:16px}
 @media(max-width:900px){.nav-links{display:none}.lang-sel{display:none}}
@@ -536,7 +537,7 @@ footer{padding:44px 0 112px;color:var(--muted);font-size:15px}
   <div class="wrap">
     <div class="center">
       <span class="eyebrow reveal" style="background:var(--mint);border-color:var(--mint-2)">💳 দাম</span>
-      <h2 class="reveal">Coaching-এর খরচের <span class="it">ভগ্নাংশে</span></h2>
+      <h2 class="reveal">আমাদের <span class="it">প্ল্যানসমূহ</span></h2>
       <p class="lead reveal">আগে free-তে যাচাই করো, ভালো লাগলেই কিনো। কোনো লুকানো খরচ নেই।</p>
     </div>
     <div class="price-grid">
