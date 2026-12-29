@@ -94,7 +94,7 @@ function avatarTalk(on){
   talking=on;
   document.getElementById('photoWrap').classList.toggle('talking',on);
   const vid=document.getElementById('mariaVideo');
-  if(on){vid.play().catch(()=>{});}else{vid.pause();}
+  if(on){vid.play().catch(()=>{});}else{vid.pause();vid.currentTime=0;}
   avatarState.textContent=on?'🔊 Maria বলছে...':(listening?'🎤 Maria শুনছে...':'Maria প্রস্তুত');
 }
 function speak(text,done){
