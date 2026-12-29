@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Go — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0B5C43;--pine-deep:#06382A;--emerald:#0E9F6E;--mint:#E7F5EE;--ink:#0B241C;--muted:#557065;--line:#DCEAE1;--gold:#E9A13B;--ease:cubic-bezier(.22,.9,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Anek Bangla","Manrope",sans-serif;color:var(--ink);background:linear-gradient(150deg,#F0F9F3,#E4F3EA 55%,#F7FBF8);min-height:100dvh}
+.shell{display:grid;grid-template-columns:248px 1fr;max-width:1280px;margin:0 auto;min-height:100dvh}
+aside{padding:26px 18px;border-right:1px solid var(--line);background:rgba(255,255,255,.6);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Manrope",sans-serif;font-weight:800;font-size:21px;margin-bottom:30px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand span{color:var(--emerald)}
+.nav{display:grid;gap:6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;color:#33544A;text-decoration:none;font-weight:700;font-size:15.5px;transition:background .2s}
+.nav a:hover{background:var(--mint)}
+.nav a.on{background:linear-gradient(135deg,#12805C,var(--pine));color:#fff;box-shadow:0 10px 22px rgba(11,92,67,.28)}
+.nav .ai{margin-left:auto;background:#7C5CFC;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.premium{margin-top:28px;background:linear-gradient(160deg,var(--pine),var(--pine-deep));color:#fff;border-radius:18px;padding:19px}
+.premium b{font-size:16.5px}
+.premium p{font-size:14px;color:rgba(255,255,255,.85);line-height:1.55;margin:7px 0 14px}
+.premium button{width:100%;border:0;background:var(--gold);color:#3A2703;font:inherit;font-weight:800;padding:12px;border-radius:12px;cursor:pointer}
+main{padding:28px 30px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.topbar h1{font-family:"Manrope","Anek Bangla",sans-serif;font-size:27px;font-weight:800;letter-spacing:-.02em}
+.topbar p{color:var(--muted);margin-top:4px;font-size:15.5px}
+.user-chip{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 8px 20px rgba(11,92,67,.08)}
+.user-chip img,.avatar-fallback{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.avatar-fallback{background:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pine)}
+.user-chip .who{line-height:1.15}
+.user-chip .who b{font-size:14.5px;display:block}
+.user-chip .who small{color:var(--muted);font-size:12.5px}
+.logout{border:0;background:var(--mint);color:var(--pine);font:inherit;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer}
+.banner{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,var(--pine-deep),var(--pine) 60%,#12805C);color:#fff;padding:30px 32px;margin-bottom:24px;box-shadow:0 24px 50px rgba(6,56,42,.28)}
+.banner h2{font-family:"Manrope","Anek Bangla",sans-serif;font-size:29px;font-weight:800;line-height:1.2;max-width:20ch}
+.banner h2 .it{font-family:"Fraunces",serif;font-style:italic;color:#7BE3B4}
+.banner p{color:rgba(255,255,255,.88);margin:10px 0 18px;line-height:1.6;max-width:52ch}
+.banner button{border:0;background:#fff;color:var(--pine);font:inherit;font-weight:800;padding:13px 24px;border-radius:13px;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.banner .band-badge{position:absolute;right:28px;top:50%;transform:translateY(-50%) rotate(-6deg);width:108px;height:108px;border-radius:50%;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.banner .band-badge small{font-size:11px;font-weight:700;opacity:.9}
+.banner .band-badge b{font-family:"Manrope",sans-serif;font-size:29px;line-height:1}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.mod{border-radius:20px;padding:21px;border:1px solid rgba(11,92,67,.06);transition:transform .25s var(--ease),box-shadow .25s;cursor:pointer}
+.mod:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,92,67,.14)}
+.mod .ic{font-size:27px;margin-bottom:11px}
+.mod h3{font-family:"Manrope",sans-serif;font-size:17.5px;margin-bottom:5px}
+.mod p{font-size:14px;color:#44615A;line-height:1.55}
+.mod .go{margin-top:13px;font-weight:800;font-size:14px;color:var(--pine)}
+.m1{background:#DFF3E9}.m2{background:#FFEEDD}.m3{background:#EAE4FF}.m4{background:#DDEBFF}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px rgba(11,92,67,.07)}
+.panel h3{font-family:"Manrope","Anek Bangla",sans-serif;font-size:18px;margin-bottom:16px}
+.prog{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c small{color:var(--muted);font-weight:700;font-size:11.5px}
+.ring .c b{font-family:"Manrope",sans-serif;font-size:30px;color:var(--pine);line-height:1.05}
+.bars{display:grid;gap:13px}
+.bars .row{display:grid;grid-template-columns:88px 1fr 34px;align-items:center;gap:11px;font-size:14.5px;font-weight:700}
+.bar{height:9px;background:var(--mint);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--pine))}
+.tutor{display:flex;gap:16px;align-items:center}
+.tutor .face{width:74px;height:74px;border-radius:22px;background:linear-gradient(150deg,#12805C,var(--pine-deep));display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.tutor p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:5px 0 13px}
+.tutor button{border:0;background:linear-gradient(135deg,#12A173,var(--pine));color:#fff;font:inherit;font-weight:800;padding:12px 21px;border-radius:13px;cursor:pointer;box-shadow:0 12px 26px rgba(11,92,67,.3)}
+.plan-line{margin-top:16px;font-size:14.5px;color:var(--muted)}
+.plan-line b{color:var(--pine)}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside{display:none}
+  main{padding:22px 17px 40px}
+  .mods{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .banner .band-badge{display:none}
+  .prog{grid-template-columns:112px 1fr;gap:16px}
+  .ring{width:112px;height:112px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><img src="./logo.png" alt="">IELTS&nbsp;<span>Go</span></div>
+    <nav class="nav">
+      <a href="#" class="on">🏠 Dashboard</a>
+      <a href="#">📝 Practice</a>
+      <a href="#">⏱️ Mock Test</a>
+      <a href="#">🔴 Live Test</a>
+      <a href="#">🤖 AI Tutor <span class="ai">AI</span></a>
+      <a href="#">📚 Study Materials</a>
+      <a href="#">📈 Progress</a>
+    </nav>
+    <div class="premium">
+      <b>👑 Go Premium</b>
+      <p>Unlimited mock, AI Writing/Speaking check আর live speaking practice।</p>
+      <button type="button">Upgrade করো</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="welcome">Welcome back! 👋</h1>
+        <p>তোমার IELTS preparation চালিয়ে যাও, target band-এর কাছে পৌঁছাও।</p>
+      </div>
+      <div class="user-chip">
+        <span id="avatar-slot"><span class="avatar-fallback" id="avatar-letter">S</span></span>
+        <span class="who"><b id="user-name">Student</b><small id="user-plan">Free plan</small></span>
+        <button class="logout" id="logout" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section class="banner">
+      <h2>Your IELTS Journey with <span class="it">AI Support</span></h2>
+      <p>আজকের practice শুরু করো — live AI speaking, mock test আর instant feedback এক জায়গায়।</p>
+      <button type="button">Start Practicing →</button>
+      <div class="band-badge"><small>Target Band</small><b>7.5+</b></div>
+    </section>
+
+    <section class="mods">
+      <div class="mod m1"><div class="ic">🎧</div><h3>Listening</h3><p>আসল IELTS audio-তে practice করো।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m2"><div class="ic">📖</div><h3>Reading</h3><p>Speed আর comprehension বাড়াও।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m3"><div class="ic">✏️</div><h3>Writing</h3><p>AI feedback সহ task practice।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m4"><div class="ic">🎙️</div><h3>Speaking</h3><p>AI tutor-এর সাথে live কথা বলো।</p><div class="go">শুরু করো →</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h3>তোমার Progress</h3>
+        <div class="prog">
+          <div class="ring">
+            <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#DCEAE1" stroke-width="13"/><circle cx="66" cy="66" r="56" fill="none" stroke="#0E9F6E" stroke-width="13" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="120"/></svg>
+            <div class="c"><small>Current Band</small><b>—</b><small>Target 7.5</small></div>
+          </div>
+          <div class="bars">
+            <div class="row"><span>🎧 Listening</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row"><span>📖 Reading</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row"><span>✏️ Writing</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row"><span>🎙️ Speaking</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+          </div>
+        </div>
+        <p class="plan-line" id="plan-line">প্রথম full mock দিলেই এখানে তোমার আসল band দেখাবে।</p>
+      </div>
+
+      <div class="panel">
+        <h3>🤖 AI Tutor — Sienna</h3>
+        <div class="tutor">
+          <div class="face">👩‍🏫</div>
+          <div>
+            <b>Live speaking practice</b>
+            <p>আসল examiner-এর মতো প্রশ্ন, সাথে সাথে ভুল ধরিয়ে band feedback।</p>
+            <button type="button">কথা বলা শুরু করো 🎙️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="./config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function renderUser(u){
+  if(!u) return;
+  const first = (u.name || 'Student').split(' ')[0];
+  $('welcome').textContent = 'Welcome back, ' + first + '! 👋';
+  $('user-name').textContent = u.name || u.email;
+  $('user-plan').textContent = (u.plan === 'free' ? 'Free' : u.plan) + ' plan';
+  if(u.picture) $('avatar-slot').innerHTML = '<img src="' + u.picture + '" alt="">';
+  else $('avatar-letter').textContent = first.charAt(0).toUpperCase();
+  if(u.freeUsage) $('plan-line').innerHTML =
+    'Free বাকি আছে: full mock <b>' + Math.max(0, 1 - u.freeUsage.fullMock) + 'টা</b>, ' +
+    'Writing check <b>' + Math.max(0, 1 - u.freeUsage.writingCheck) + 'টা</b>, ' +
+    'Speaking check <b>' + Math.max(0, 1 - u.freeUsage.speakingCheck) + 'টা</b>।';
+}
+const token = localStorage.getItem('ieltsgo_session');
+if(!token){ location.href = './login.html'; }
+else {
+  try { renderUser(JSON.parse(localStorage.getItem('ieltsgo_user') || 'null')); } catch(e){}
+  fetch(window.IELTSGO_CONFIG.API_BASE + '/api/auth', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer ' + token},
+    body: JSON.stringify({action:'me'})
+  }).then(r => r.json()).then(d => {
+    if(d.ok){ renderUser(d.user); localStorage.setItem('ieltsgo_user', JSON.stringify(d.user)); }
+    else if(d.reason === 'not_logged_in'){ localStorage.removeItem('ieltsgo_session'); location.href = './login.html'; }
+  }).catch(() => { /* API offline: cached user stays */ });
+}
+$('logout').onclick = async () => {
+  try {
+    await fetch(window.IELTSGO_CONFIG.API_BASE + '/api/auth', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer ' + token},
+      body: JSON.stringify({action:'logout'})
+    });
+  } catch(e){}
+  localStorage.removeItem('ieltsgo_session');
+  localStorage.removeItem('ieltsgo_user');
+  location.href = './login.html';
+};
+</script>
+</body>
+</html>
