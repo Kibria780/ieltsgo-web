@@ -14,6 +14,8 @@ let CONTENT=null, cur=null, chosen=[];
 IG.call('/api/content').then(d=>{CONTENT=d;
   document.getElementById('mods').innerHTML=d.modules.map(m=>
    `<div class="card mod" onclick="openModule('${m.id}')"><h2>${m.icon} ${m.name}</h2><p class="sub" style="margin:6px 0 0">${m.desc}</p></div>`).join('');
+const want=new URLSearchParams(location.search).get('mod');
+  if(want&&CONTENT.practice[want])openModule(want);
 }).catch(e=>{document.getElementById('area').innerHTML='<p class="err">'+e.message+'</p>'});
 function openModule(mod){
   const items=CONTENT.practice[mod];

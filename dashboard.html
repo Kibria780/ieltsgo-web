@@ -107,7 +107,7 @@ main{padding:28px 30px 44px}
     <div class="premium">
       <b>👑 Go Premium</b>
       <p>Unlimited mock, AI Writing/Speaking check আর live speaking practice।</p>
-      <button type="button">Upgrade করো</button>
+      <button type="button" onclick="location.href='./index.html#pricing'">Upgrade করো</button>
     </div>
   </aside>
 
@@ -127,15 +127,15 @@ main{padding:28px 30px 44px}
     <section class="banner">
       <h2>Your IELTS Journey with <span class="it">AI Support</span></h2>
       <p>আজকের practice শুরু করো — live AI speaking, mock test আর instant feedback এক জায়গায়।</p>
-      <button type="button">Start Practicing →</button>
+      <button type="button" onclick="location.href='./practice.html'">Start Practicing →</button>
       <div class="band-badge"><small>Target Band</small><b>7.5+</b></div>
     </section>
 
     <section class="mods">
-      <div class="mod m1"><div class="ic">🎧</div><h3>Listening</h3><p>আসল IELTS audio-তে practice করো।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m2"><div class="ic">📖</div><h3>Reading</h3><p>Speed আর comprehension বাড়াও।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m3"><div class="ic">✏️</div><h3>Writing</h3><p>AI feedback সহ task practice।</p><div class="go">শুরু করো →</div></div>
-      <div class="mod m4"><div class="ic">🎙️</div><h3>Speaking</h3><p>AI tutor-এর সাথে live কথা বলো।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m1" style="cursor:pointer" onclick="location.href='./practice.html?mod=listening'"><div class="ic">🎧</div><h3>Listening</h3><p>আসল IELTS audio-তে practice করো।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m2" style="cursor:pointer" onclick="location.href='./practice.html?mod=reading'"><div class="ic">📖</div><h3>Reading</h3><p>Speed আর comprehension বাড়াও।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m3" style="cursor:pointer" onclick="location.href='./practice.html?mod=writing'"><div class="ic">✏️</div><h3>Writing</h3><p>AI feedback সহ task practice।</p><div class="go">শুরু করো →</div></div>
+      <div class="mod m4" style="cursor:pointer" onclick="location.href='./practice.html?mod=speaking'"><div class="ic">🎙️</div><h3>Speaking</h3><p>AI tutor-এর সাথে live কথা বলো।</p><div class="go">শুরু করো →</div></div>
     </section>
 
     <section class="grid">
@@ -144,13 +144,13 @@ main{padding:28px 30px 44px}
         <div class="prog">
           <div class="ring">
             <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#DCEAE1" stroke-width="13"/><circle cx="66" cy="66" r="56" fill="none" stroke="#0E9F6E" stroke-width="13" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="120"/></svg>
-            <div class="c"><small>Current Band</small><b>—</b><small>Target 7.5</small></div>
+            <div class="c"><small>Current Band</small><b id="cur-band">—</b><small>Target 7.5</small></div>
           </div>
           <div class="bars">
-            <div class="row"><span>🎧 Listening</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
-            <div class="row"><span>📖 Reading</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
-            <div class="row"><span>✏️ Writing</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
-            <div class="row"><span>🎙️ Speaking</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row" data-mod="listening"><span>🎧 Listening</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row" data-mod="reading"><span>📖 Reading</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row" data-mod="writing"><span>✏️ Writing</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
+            <div class="row" data-mod="speaking"><span>🎙️ Speaking</span><span class="bar"><i style="width:8%"></i></span><span>—</span></div>
           </div>
         </div>
         <p class="plan-line" id="plan-line">প্রথম full mock দিলেই এখানে তোমার আসল band দেখাবে।</p>
@@ -163,7 +163,7 @@ main{padding:28px 30px 44px}
           <div>
             <b>Live speaking practice</b>
             <p>আসল examiner-এর মতো প্রশ্ন, সাথে সাথে ভুল ধরিয়ে band feedback।</p>
-            <button type="button">কথা বলা শুরু করো 🎙️</button>
+            <button type="button" onclick="location.href='./speaking.html'">কথা বলা শুরু করো 🎙️</button>
           </div>
         </div>
       </div>
@@ -212,6 +212,30 @@ $('logout').onclick = async () => {
   localStorage.removeItem('ieltsgo_user');
   location.href = './login.html';
 };
+</script>
+
+<script>
+(async () => {
+  try {
+    const token = localStorage.getItem('ieltsgo_session');
+    const r = await fetch(window.IELTSGO_CONFIG.API_BASE + '/api/progress', {headers:{Authorization:'Bearer '+token}});
+    const d = await r.json();
+    const bands = [];
+    document.querySelectorAll('.bars .row').forEach(row => {
+      const s = d.summary[row.dataset.mod];
+      if (s && s.latestBand !== null) {
+        bands.push(s.latestBand);
+        row.querySelector('.bar i').style.width = Math.min(100, s.latestBand/9*100) + '%';
+        row.lastElementChild.textContent = s.latestBand.toFixed(1);
+      }
+    });
+    if (bands.length) {
+      const avg = bands.reduce((a,b)=>a+b,0)/bands.length;
+      document.getElementById('cur-band').textContent = (Math.round(avg*2)/2).toFixed(1);
+      document.getElementById('plan-line').textContent = 'তোমার আসল progress — practice চালিয়ে যাও!';
+    }
+  } catch(e) {}
+})();
 </script>
 <script src="./app-install.js"></script>
 </body>
