@@ -138,14 +138,14 @@ async function send(text){
 function startListening(){
   if(listening||busy)return;
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){errEl.textContent='এই browser-এ voice support নেই — Chrome ব্যবহার করো, অথবা লিখে পাঠাও।';return;}
+  if(!SR){errEl.textContent='এই browser-এ voice support নেই — Chrome ব্যবহার করুন, অথবা লিখে পাঠান।';return;}
   speechSynthesis.cancel(); 
   rec=new SR();
   rec.lang='en-US'; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
   finalText=''; live.textContent='';
   listening=true;
-  micBtn.textContent='🔴 শুনছি... কথা শেষ হলে আবার চাপো / থামলেই পাঠিয়ে দেব';
-  micBtn.classList.add('rec'); setStatus('🎤 শুনছি — বলো'); avatarState.textContent='🎤 Maria শুনছে...'; 
+  micBtn.textContent='🔴 শুনছি... কথা শেষ হলে আবার চাপুন / থামলেই পাঠিয়ে দেব';
+  micBtn.classList.add('rec'); setStatus('🎤 শুনছি — বলুন'); avatarState.textContent='🎤 Maria শুনছে...'; 
   rec.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
@@ -159,11 +159,11 @@ function startListening(){
   };
   rec.onerror=e=>{
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){
-      errEl.textContent='Mic permission বন্ধ আছে — browser-এর address bar-এর পাশে 🔒/🎤 icon থেকে Allow করো, তারপর আবার চাপো।';
+      errEl.textContent='Mic permission বন্ধ আছে — browser-এর address bar-এর পাশে 🔒/🎤 icon থেকে Allow করুন, তারপর আবার চাপুন।';
     }else if(e.error==='no-speech'){
-      errEl.textContent='কিছু শোনা যায়নি — mic-এর কাছে মুখ নিয়ে আবার বলো।';
+      errEl.textContent='কিছু শোনা যায়নি — mic-এর কাছে মুখ নিয়ে আবার বলুন।';
     }else if(e.error!=='aborted'){
-      errEl.textContent='Mic সমস্যা ('+e.error+') — আবার চেষ্টা করো।';
+      errEl.textContent='Mic সমস্যা ('+e.error+') — আবার চেষ্টা করুন।';
     }
     stopListening(false);
   };
@@ -194,6 +194,12 @@ const TOPICS=[
  {name:'👨‍👩‍👧 Family',q:"Let's talk about family. Tell me about your family members."},
  {name:'🎤 Part 2 Cue Card',q:"Part 2 time. Describe a person who has influenced you. You should say who this person is, how you know them, and explain how they influenced you. Speak for one to two minutes."},
  {name:'💬 Part 3 Discussion',q:"Part 3 discussion. Do you think education should be free for everyone? Why or why not?"},
+ {name:'🍛 Food',q:"Let's talk about food. What kind of food do you enjoy most, and who cooks at home?"},
+ {name:'🌦️ Weather',q:"Let's talk about weather. What is the weather like in your country, and which season do you like best?"},
+ {name:'📚 Books & Films',q:"Let's talk about books and films. Do you prefer reading books or watching films? Why?"},
+ {name:'🏃 Health',q:"Let's talk about health. How often do you exercise, and what do you do to stay healthy?"},
+ {name:'🗺️ Part 2 Place',q:"Part 2 time. Describe a place you would like to visit again. You should say where it is, when you went there, what you did there, and explain why you want to return. Speak for one to two minutes."},
+ {name:'🌍 Part 3 Society',q:"Part 3 discussion. How has social media changed the way people communicate in your country?"},
 ];
 const topicsEl=document.getElementById('topics');
 TOPICS.forEach((t,i)=>{
