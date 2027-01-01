@@ -22,7 +22,7 @@ function startMock(i){
  const m=CONTENT.mockTests[i];
  document.getElementById('area').innerHTML='<div class="card"><h2>'+m.title+'</h2>'+
   '<p class="sub" style="margin:8px 0 16px">ধাপে ধাপে করো — প্রতিটা section শেষে band save হবে, শেষে Progress-এ overall report দেখবে।</p>'+
-  m.sections.map(s=>`<p style="margin:10px 0"><a class="btn ghost" href="./practice.html">${s==='speaking'?'🎙️':'📝'} ${s[0].toUpperCase()+s.slice(1)} section</a></p>`).join('')+
+  m.sections.map(s=>`<p style="margin:10px 0"><a class="btn ghost" href="./practice.html?mod=${s}">${s==='speaking'?'🎙️':'📝'} ${s[0].toUpperCase()+s.slice(1)} section</a></p>`).join('')+
   '<p style="margin-top:16px"><a class="btn" href="./progress.html">📈 Overall band report দেখুন</a></p></div>';
  window.scrollTo({top:document.getElementById('area').offsetTop-20,behavior:'smooth'});
 }

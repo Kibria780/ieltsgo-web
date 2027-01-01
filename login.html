@@ -188,6 +188,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
   </div>
 </div>
 
+<script src="./config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let mode = 'login';
@@ -269,7 +270,6 @@ if(localStorage.getItem('ieltsgo_session')){
 }
 </script>
 
-<script src="./config.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 async function onGoogleCredential(response){

@@ -14,4 +14,7 @@ IG.call('/api/content').then(d=>{
  document.getElementById('list').innerHTML=d.materials.map((m,i)=>
   `<div class="card mod" onclick="openMat(${i})"><p class="sub" style="margin:0">${m.module} • ${m.type} • FREE</p><h3 style="margin:8px 0">${m.title}</h3><p style="color:#5A6E64;font-weight:600">${m.desc}</p><p class="ok">পড়ুন →</p></div>`).join('');
 }).catch(e=>{document.getElementById('list').innerHTML='<p class="err">'+e.message+'</p>'});
+function openMat(i){const m=window.MATS[i];
+ document.getElementById('list').innerHTML='<div class="card" style="grid-column:1/-1"><p class="sub" style="margin:0">'+m.module+' • '+m.type+' • FREE</p><h2 style="margin:8px 0">'+m.title+'</h2><div class="passage" style="margin-top:14px;white-space:pre-wrap;line-height:1.9">'+(m.body||m.desc)+'</div><button class="btn ghost" style="margin-top:16px" onclick="location.reload()">← সব materials</button></div>';
+ window.scrollTo({top:0,behavior:'smooth'});}
 </script><script src="./app-install.js"></script></body></html>

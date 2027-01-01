@@ -82,7 +82,7 @@
 <script>
 const chat=document.getElementById('chat'), live=document.getElementById('live'),
       statusEl=document.getElementById('status'), micBtn=document.getElementById('mic'),
-      face=document.getElementById('face'), errEl=document.getElementById('err');
+      errEl=document.getElementById('err');
 let history=[], rec=null, listening=false, finalText='', silenceTimer=null, busy=false;
 
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth'});return d;}
@@ -113,8 +113,8 @@ function speak(text,done){
     const u=new SpeechSynthesisUtterance(clean);
     const v=pickVoice(); if(v)u.voice=v;
     u.lang='en-GB'; u.rate=.96;
-    face.classList.add('talking'); setStatus('🔊 Maria বলছে...'); avatarTalk(true);
-    u.onend=u.onerror=()=>{avatarTalk(false);face.classList.remove('talking');setStatus('প্রস্তুত — mic চাপুন');if(done)done();};
+    setStatus('🔊 Maria বলছে...'); avatarTalk(true);
+    u.onend=u.onerror=()=>{avatarTalk(false);setStatus('প্রস্তুত — mic চাপুন');if(done)done();};
     speechSynthesis.speak(u);
   }catch(e){ if(done)done(); }
 }
@@ -139,7 +139,7 @@ function startListening(){
   if(listening||busy)return;
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){errEl.textContent='এই browser-এ voice support নেই — Chrome ব্যবহার করো, অথবা লিখে পাঠাও।';return;}
-  speechSynthesis.cancel(); face.classList.remove('talking');
+  speechSynthesis.cancel(); 
   rec=new SR();
   rec.lang='en-US'; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
   finalText=''; live.textContent='';
